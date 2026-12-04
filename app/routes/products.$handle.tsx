@@ -24,6 +24,8 @@ import {collectionLinkForHandles} from '~/lib/internalLinks';
 import {ProductItem} from '~/components/ProductItem';
 import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {ReviewsSection} from '~/components/ReviewsSection';
+import {RelatedLinks} from '~/components/RelatedLinks';
+import {COLLECTION_CONTENT} from '~/lib/collectionContent';
 import {ETSY_RATINGS_BY_HANDLE} from '~/data/etsy-ratings';
 import {ETSY_PRODUCT_REVIEWS} from '~/data/etsy-product-reviews.server';
 import {resolveSelectedOptions, unitFromSearchParams} from '~/lib/variantSelection';
@@ -793,6 +795,16 @@ export default function Product() {
 
           </div>
         </section>
+
+        {category && (
+          <div className="archive-wrap pdp-guides">
+            <RelatedLinks
+              title="Buying and fitting guides"
+              label="Buying and fitting guides"
+              links={COLLECTION_CONTENT[category.to.replace('/collections/', '')]?.guides ?? []}
+            />
+          </div>
+        )}
 
         <ReviewsSection reviews={reviews} rating={rating} />
 

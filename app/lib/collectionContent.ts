@@ -80,7 +80,13 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
       {label: 'Oak fireplace surrounds', to: '/collections/solid-oak-fireplace-surrounds'},
       {label: 'Oak floating shelves', to: '/collections/solid-oak-shelves'},
     ],
-    guides: [GUIDE_LINKS.fitMantel, GUIDE_LINKS.mantelSizes, GUIDE_LINKS.oilColours],
+    guides: [
+      GUIDE_LINKS.mantelSizes,
+      GUIDE_LINKS.fitMantel,
+      GUIDE_LINKS.stoveClearance,
+      GUIDE_LINKS.solidVsVeneer,
+      GUIDE_LINKS.oilColours,
+    ],
     faqs: [
       {
         question: 'Are your mantel beams solid oak or hollow?',
@@ -103,7 +109,7 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
     guideHeading: 'Choosing an oak fireplace surround',
     guide: [
       'A solid oak fireplace surround is a mantel beam with two matching uprights that frame the opening. Ours are made to order from European oak, with the beam and upright sizes chosen to suit your fireplace.',
-      'An oak fire surround frames the fire opening and sets the tone for the room. Each one is made to order from solid European oak in our own workshop, and a Lightly or Heavily Worked surface gives it a rustic oak finish that suits a cottage or period fireplace.',
+      'An oak fire surround frames the fire opening and sets the tone for the room. Each one is made to order from solid European oak in our own workshop, and a Lightly or Heavily Worked surface gives it a rustic oak finish that suits a cottage or period fireplace. If you are searching for a rustic oak fire surround, choose one of the worked surfaces.',
       'Measure the width and height of your fireplace opening and the space around it before you choose a size. If you are fitting a stove or open fire, follow the manufacturer’s clearance guidance for timber near the heat.',
       'Choose from six oil colours, from light and natural to deeper tones. Oak varies naturally in grain and knots, so no two surrounds look exactly alike.',
     ],
@@ -120,7 +126,12 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
       {label: 'Solid oak mantel beam', to: '/products/solid-oak-mantel-beam'},
       {label: 'Oak mantel beams', to: '/collections/solid-oak-mantel-beams'},
     ],
-    guides: [GUIDE_LINKS.fitMantel, GUIDE_LINKS.mantelSizes, GUIDE_LINKS.oilColours],
+    guides: [
+      GUIDE_LINKS.fitMantel,
+      GUIDE_LINKS.mantelSizes,
+      GUIDE_LINKS.stoveClearance,
+      GUIDE_LINKS.oilColours,
+    ],
     faqs: [
       {
         question: 'Is the surround made from solid oak?',
@@ -131,6 +142,11 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
         question: 'How do I measure for a fireplace surround?',
         answer:
           'Measure the width and height of the opening and the wall space available around it. If you are unsure, email us your measurements and we will help you choose.',
+      },
+      {
+        question: 'Can I get a rustic oak fire surround?',
+        answer:
+          'Yes. Choose a Lightly Worked or Heavily Worked surface for a rustic look, or Sanded for a smoother, cleaner finish. All three come in the same six oil colours.',
       },
       ...SHARED_FAQS,
     ],
@@ -163,7 +179,13 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
       {label: 'Oak mantel beams', to: '/collections/solid-oak-mantel-beams'},
       {label: 'Oak coat racks', to: '/collections/solid-oak-coat-racks'},
     ],
-    guides: [GUIDE_LINKS.shelfSizes, GUIDE_LINKS.installShelves, GUIDE_LINKS.oilColours],
+    guides: [
+      GUIDE_LINKS.shelfSizes,
+      GUIDE_LINKS.installShelves,
+      GUIDE_LINKS.plasterboardShelves,
+      GUIDE_LINKS.alcoveShelves,
+      GUIDE_LINKS.oilColours,
+    ],
     faqs: [
       {
         question: 'Are these floating shelves solid oak?',
@@ -196,7 +218,7 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
     guideHeading: 'Choosing an oak coat rack',
     guide: [
       'Our solid oak coat racks come with 2 to 12 hooks, from 40cm to 150cm long, in five hook colours. Each is made to order, supplied assembled with fixings for a solid wall.',
-      'A wall-mounted wooden coat rack makes a hallway tidier and warmer. Ours are made to order from solid European oak in our own workshop, with metal coat hooks fixed to a solid oak board.',
+      'A wall-mounted wooden coat rack makes a hallway tidier and warmer. Ours are made to order from solid European oak in our own workshop, with metal coat hooks fixed to a solid oak board. If you are looking for oak coat hooks or an oak coat rail, this is the same piece: a row of hooks on one length of oak, with or without a shelf above.',
       'Pick the width by how many coats and bags you need to hang, and fix the rack into a solid fixing point because coats pull outwards and downwards more than you expect.',
       'Choose from six oil colours to match your hallway. Natural grain and knots mean each rack is slightly different.',
     ],
@@ -226,6 +248,11 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
         question: 'How should I fix a coat rack to the wall?',
         answer:
           'Use fixings suited to your wall type and make sure at least some go into a solid fixing point. A rack that holds several heavy coats needs secure fixings.',
+      },
+      {
+        question: 'Do you make oak coat hooks with a shelf?',
+        answer:
+          'Yes. The coat rack with shelf has a row of metal hooks under an oak shelf and is 17cm high and 10cm deep. The coat rack rail is the version without a shelf.',
       },
       ...SHARED_FAQS,
     ],

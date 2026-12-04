@@ -47,6 +47,22 @@ export const GUIDE_LINKS = {
   },
   installShelves: {label: 'How to install floating shelves', to: '/blogs/news/how-to-install-floating-shelves'},
   oilColours: {label: 'Oak oil colours compared', to: '/blogs/news/oak-oil-colours-compared'},
+  stoveClearance: {
+    label: 'Oak mantel beam clearance above a log burner',
+    to: '/blogs/news/oak-mantel-beam-clearance-above-log-burner',
+  },
+  solidVsVeneer: {
+    label: 'Solid oak vs oak veneer mantel beams',
+    to: '/blogs/news/solid-oak-vs-oak-veneer-mantel-beams',
+  },
+  plasterboardShelves: {
+    label: 'Floating shelves on plasterboard and stud walls',
+    to: '/blogs/news/how-to-fit-floating-shelves-plasterboard-stud-dot-and-dab',
+  },
+  alcoveShelves: {
+    label: 'Alcove floating shelves: measuring and spacing',
+    to: '/blogs/news/alcove-floating-shelves-uk-measuring-spacing-guide',
+  },
 } as const satisfies Record<string, InternalLink>;
 
 export type ArticleRelatedLinks = {
@@ -56,29 +72,32 @@ export type ArticleRelatedLinks = {
   guides: InternalLink[];
 };
 
-/** Keyed by article handle (all five live under /blogs/news). */
+/** Keyed by article handle (all live under /blogs/news). */
 export const ARTICLE_RELATED_LINKS: Record<string, ArticleRelatedLinks> = {
   'how-to-fit-an-oak-mantel-beam': {
     shop: [COLLECTION_LINKS.mantelBeams, COLLECTION_LINKS.fireplaceSurrounds],
-    guides: [GUIDE_LINKS.mantelSizes, GUIDE_LINKS.oilColours],
+    guides: [GUIDE_LINKS.stoveClearance, GUIDE_LINKS.mantelSizes, GUIDE_LINKS.oilColours],
   },
   'oak-mantel-beam-sizes': {
     shop: [COLLECTION_LINKS.mantelBeams, COLLECTION_LINKS.fireplaceSurrounds],
-    guides: [GUIDE_LINKS.fitMantel, GUIDE_LINKS.oilColours],
+    guides: [GUIDE_LINKS.fitMantel, GUIDE_LINKS.stoveClearance, GUIDE_LINKS.oilColours],
   },
   'oak-floating-shelves-thickness-depth-length': {
     shop: [COLLECTION_LINKS.shelves],
-    guides: [GUIDE_LINKS.installShelves, GUIDE_LINKS.oilColours],
+    guides: [GUIDE_LINKS.installShelves, GUIDE_LINKS.alcoveShelves, GUIDE_LINKS.oilColours],
   },
   'how-to-install-floating-shelves': {
     shop: [COLLECTION_LINKS.shelves],
-    guides: [GUIDE_LINKS.shelfSizes, GUIDE_LINKS.oilColours],
+    guides: [GUIDE_LINKS.plasterboardShelves, GUIDE_LINKS.shelfSizes, GUIDE_LINKS.oilColours],
   },
   'oak-oil-colours-compared': {
     shop: [COLLECTION_LINKS.mantelBeams, COLLECTION_LINKS.shelves, COLLECTION_LINKS.consoleTables],
     guides: [GUIDE_LINKS.mantelSizes, GUIDE_LINKS.shelfSizes],
   },
-  // Pre-wired for the 4 drafted UK SEO/GEO guides in content/blog/ once published in Shopify Admin.
+  'handcrafted-solid-oak-furniture-welcome-to-craft-wood-furniture': {
+    shop: [COLLECTION_LINKS.mantelBeams, COLLECTION_LINKS.shelves, COLLECTION_LINKS.coatRacks],
+    guides: [GUIDE_LINKS.mantelSizes, GUIDE_LINKS.shelfSizes, GUIDE_LINKS.oilColours],
+  },
   'oak-mantel-beam-clearance-above-log-burner': {
     shop: [COLLECTION_LINKS.mantelBeams, COLLECTION_LINKS.fireplaceSurrounds],
     guides: [GUIDE_LINKS.fitMantel, GUIDE_LINKS.mantelSizes, GUIDE_LINKS.oilColours],
