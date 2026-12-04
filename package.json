@@ -79,5 +79,13 @@
   },
   "overrides": {
     "zod": "^3.25.28"
+  },
+  "allowScripts": {
+    "workerd@1.20250310.0": true,
+    "esbuild@0.27.4": true,
+    "esbuild@0.25.12": true,
+    "unrs-resolver@1.12.2": true,
+    "fsevents@2.3.3": true,
+    "ttf2woff2@8.0.1": true
   }
 }
