@@ -34,7 +34,7 @@ export default async function handleRequest(
       'https://stats.g.doubleclick.net', // GA4 remarketing / Ads audiences
       'https://*.doubleclick.net',
       'https://www.google.com',
-      'https://www.google.lt',
+      'https://www.google.lt', 'https://www.google.co.uk',
     ],
     workerSrc: [
       "'self'",
@@ -42,7 +42,7 @@ export default async function handleRequest(
     ],
     styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.shopify.com', 'https://fonts.googleapis.com', 'http://localhost:*'],
     fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdn.shopify.com'],
-    imgSrc: ["'self'", 'data:', 'https://cdn.shopify.com', 'https://shopify.com', 'http://localhost:*', 'https://*.google-analytics.com', 'https://www.googletagmanager.com', 'https://*.doubleclick.net', 'https://www.google.com', 'https://www.google.lt'],
+    imgSrc: ["'self'", 'data:', 'https://cdn.shopify.com', 'https://shopify.com', 'http://localhost:*', 'https://*.google-analytics.com', 'https://www.googletagmanager.com', 'https://*.doubleclick.net', 'https://www.google.com', 'https://www.google.lt', 'https://www.google.co.uk'],
   });
 
   const body = await renderToReadableStream(
