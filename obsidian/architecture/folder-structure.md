@@ -1,6 +1,6 @@
 ---
 tags: [architecture]
-updated: 2026-11-18
+updated: 2026-12-04
 ---
 
 # Folder Structure
@@ -19,7 +19,7 @@ wood/
 │   ├── lib/            ← pure helpers, GraphQL fragments, *.server.ts (Admin API, page content)
 │   ├── data/           ← static Etsy review/rating data
 │   ├── graphql/        ← Customer Account API queries
-│   ├── styles/         ← app.css (brand tokens), demo.css, reset.css
+│   ├── styles/         ← app.css (brand tokens; imports reset.css first), demo.css, reset.css
 │   └── assets/
 ├── workers/            ← price-sync Worker (cron) + its wrangler.toml
 ├── scripts/            ← one-off catalogue/import tooling (.mjs)

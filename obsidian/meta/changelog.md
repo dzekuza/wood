@@ -1,11 +1,27 @@
 ---
 tags: [meta, changelog]
-updated: 2026-11-23
+updated: 2026-12-04
 ---
+
+## 2026-12-04 — Architecture docs incremental sync
+
+`codebase-map.md` synced `b18f355` → `618f491` (`main`): `/articles/:handle` redirect, product-page guide links, new guide links and category copy, CSP `google.co.uk`, `reset.css` import, line numbers. New deepening candidate 9 (guide links). Unmerged branch `seo/dec-2026-index-links` (`3a115e8`) not documented. No chat reading on this run.
+
+## 2026-11-26 — Merchant Center "Inappropriate image" fix (3 products)
+
+Removed 7 product-media images flagged by Google Merchant Center as "Inappropriate image in [] [GB]" on Solid Oak Mantel Beam, Flamed Solid Oak Mantel Beam and Solid Oak Fireplace Surround. Images were old Etsy-listing photos (`il_fullxfull.*`) with finish-type captions burned directly onto the photo ("Sanded", "Lightly Worked", "Heavily Worked") — a Google Shopping overlay-text policy violation — plus one eBay-review screenshot (`ebay5-review-18.jpg`) on Solid Oak Mantel Beam. Deleted via Admin GraphQL `fileDelete` (permanent); each product retains its clean professional/lifestyle photos. Sourced from the Craftwood ADS WhatsApp group.
+
+## 2026-11-26 — Architecture docs incremental sync
+
+`codebase-map.md` synced `e387cd5` → `b18f355`: added `INTERNAL_HELPER_HANDLES`/`isInternalHelperHandle`/`filterInternalHelpers` (`lib/upsells.ts`), updated PDP, collection, search and sitemap rows and line numbers. New deepening candidate 8 (hidden-product rule). No chat reading on this run.
 
 ## 2026-11-25 — Architecture docs incremental sync
 
 `codebase-map.md` synced `8c8428d` → `e387cd5`: added `catalogCache`, `/llms-full.txt`, AI-crawler rules in robots, `contactPageJsonLd`/`extractFaqsFromArticleHtml`, `EBAY_STORE_URL`. No chat reading on this run.
+
+## 2026-11-26 — SEO dashboard (seo.gvozdovic.com) synced
+
+`craftedwood` client on the seo-audits dashboard updated: the 4 new guides added as published Posts (live URLs, SEO fields, linked to the Content sprint task; no cover images, each scores 86 on the post checklist), plan tasks updated (Content sprint, apex recheck), and new tasks added for the backlink pitches and the shipped work (SKUs, schema, www links, shelf keywords). Tracking checked: rank tracker domain, UK/English, desktop and mobile, monthly, 28 keywords; Search Console bound to `sc-domain:craftwoodfurniture.co.uk` (owner account); audit score 98 but capped at 50 pages. OpenSEO key pages cannot be switched to www (OpenSEO strips `www.` on save); a first attempt briefly emptied the list and it was restored with the same roles and topics. Rankings and Comparisons still need "Sync now" in the dashboard (no MCP sync tool).
 
 ## 2026-11-25 — 4 SEO guides published, www link fix, shelf keywords tracked
 

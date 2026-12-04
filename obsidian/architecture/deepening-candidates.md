@@ -1,6 +1,6 @@
 ---
 tags: [architecture, deepening-candidates]
-updated: 2026-11-18
+updated: 2026-12-04
 ---
 
 # Deepening candidates
@@ -9,7 +9,7 @@ Friction found at `0ecfd74`, using the improve-codebase-architecture method (hot
 
 ## 1. product-page logic is spread across one route and seven helpers
 
-- **Files:** `app/routes/products.$handle.tsx` (1021 lines), `components/ProductForm.tsx`, `lib/{variantSelection,variants,upsells,productOptionDisplay,swatches,units,inventory}.ts`
+- **Files:** `app/routes/products.$handle.tsx` (1116 lines at `618f491`), `components/ProductForm.tsx`, `lib/{variantSelection,variants,upsells,productOptionDisplay,swatches,units,inventory}.ts`
 - **Problem:** The route is the interface for every PDP rule: option resolution, cheapest-variant default, add-on pricing, stock caps, unit system, JSON-LD. Each helper is small and the real behaviour depends on how the route calls them, so locality is poor: one change (e.g. a swatch) touches data, helper and component.
 - **Deletion test:** Deleting `variantSelection.ts` or `units.ts` would just move their logic into the route (pass-through-like); deleting the route's inline logic would concentrate nothing. Unclear which helpers earn their keep.
 - **Evidence:** 25 commits to `products.$handle.tsx` and 19 to `ProductForm.tsx` in 90 days; `swatches.ts` swap fix `0ecfd74`; ADRs 0018, 0019, 0021 in [[decisions-log]].
@@ -63,6 +63,22 @@ Friction found at `0ecfd74`, using the improve-codebase-architecture method (hot
 - **Evidence:** `lib/reviews.ts:5`; scripts `etsy-reviews-*.mjs`.
 - **Strength:** Speculative
 
+## 8. "Hidden product" rule has four mechanisms and every listing must opt in
+
+- **Files:** `app/lib/upsells.ts` (`EXCLUDE_HIDDEN_PRODUCTS_QUERY`, `filterHiddenProducts`, `INTERNAL_HELPER_HANDLES`, `filterInternalHelpers`), `routes/sitemap.$type.$page[.xml].tsx` (own `ADDON_HANDLES_QUERY`), plus callers `products.$handle`, `collections.$handle`, `collections.all`, `_index`, `landing-oak`, `search`, `[llms-full.txt]`, `lib/searchSuggestions.ts`
+- **Problem:** Which products customers never see is decided in two ways (an `addon` tag and a hard-coded handle list mirroring merchant state in Shopify Admin), and each listing route has to remember the right filter. Locality is poor: `b18f355` touched 5 files to hide two products, and a new listing that forgets the call leaks them. The handle list is also a hidden coupling to Shopify Admin data (rename a helper handle and it reappears).
+- **Deletion test:** `filterInternalHelpers` is nearly a pass-through over `isInternalHelperHandle` (deleting it moves one line into four callers); `filterHiddenProducts` earns its keep because it carries the sortKey workaround knowledge.
+- **Evidence:** commit `b18f355` (2026-11-26); comment at `lib/upsells.ts:100-107`; sitemap keeps a copy of `ADDON_TAG` because codegen cannot interpolate constants (`sitemap.$type.$page[.xml].tsx:5`).
+- **Strength:** Worth exploring
+
+## 9. Guide links depend on Shopify article handles and a path string used as a key
+
+- **Files:** `app/lib/internalLinks.ts`, `app/lib/collectionContent.ts`, `routes/products.$handle.tsx`, `routes/blogs.$blogHandle.$articleHandle.tsx`, `routes/articles.$handle.tsx`
+- **Problem:** The interface a caller must know includes unchecked invariants: article handles typed by hand must match what is published in Shopify Admin, and the product page finds a category's guides by stripping `/collections/` from a link path to index `COLLECTION_CONTENT`. A miss returns an empty list without an error. The blog handle `news` is also written into link paths and the legacy redirect. Publishing one guide means editing several lists, so locality is poor.
+- **Deletion test:** Deleting `internalLinks.ts` would scatter paths across its callers (concentrates, earns its keep); the friction is in what its interface leaves unchecked.
+- **Evidence:** commit `eaaca16` (4 new guide links wired into several lists in both files); `products.$handle.tsx:804`; `7e8089d`.
+- **Strength:** Worth exploring
+
 ## Glossary proposals (no `GLOSSARY.md` exists; not created)
 
-add-on, slider option, swatch, flagship page, category (collection), guide (collection copy), page slug, draft / published content, headless channel ("Wood Headless").
+add-on, internal helper product (option-source product, not sold), slider option, swatch, flagship page, category (collection), guide (collection copy), page slug, draft / published content, headless channel ("Wood Headless").

@@ -1,6 +1,6 @@
 ---
 tags: [meta, session-log]
-updated: 2026-11-23
+updated: 2026-11-26
 ---
 
 # Session log
@@ -10,27 +10,78 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-04 — GSC indexing fixes: robots.txt /__manifest disallow
 
+- **Changed:** added `Disallow: /__manifest` to `app/routes/[robots.txt].tsx` per `SEO-INDEX-FIXES.md`. The proposed `/articles/:handle` 301 redirect to `/blogs/news/:handle` turned out to already exist (`app/routes/articles.$handle.tsx`) — no code change needed there, just confirmed it matches the fix. Also fixed a pre-existing local environment issue blocking all typecheck/dev-server work: npm's install-scripts gate was blocking `workerd`'s postinstall, so `vite.config.ts` failed to load. Ran `npm install-scripts approve workerd esbuild unrs-resolver fsevents ttf2woff2` then `npm rebuild workerd`; `npm run typecheck` is now clean.
+- **Status:** verified live in the dev preview — `/robots.txt` renders `Disallow: /__manifest` under `User-agent: *` and both Ahrefs bot blocks; `/articles/test-handle` 301-redirects to `/blogs/news/test-handle`. Edits uncommitted.
+- **Next:** commit/push the robots.txt change; resubmit sitemap and confirm the other items on the `SEO-INDEX-FIXES.md` checklist (robots-blocked URL sample, canonical/redirect sampling, request indexing for the oak-floating-shelves post).
+
+## 2026-12-04 — Architecture docs incremental sync
+
+- **Changed:** vault notes only, synced to `618f491` (`main`): codebase-map, deepening-candidates, integrations, folder-structure. The run inherited `GIT_DIR`/`GIT_INDEX_FILE` pointing at the `_worktrees/wood-seo-dec` worktree; they were unset for the git reads behind this sync.
+- **Status:** `d2f9222`, `ecd2ce1`, `3a115e8` on `seo/dec-2026-index-links` are not on `main` and not documented. Edits uncommitted.
+- **Next:** rerun after that branch is merged.
+
+## 2026-11-28 (cont.) — Scope grant didn't propagate; delivered images via Downloads instead
+
+- **Changed:** client added `read_content`/`write_content`/`read_files`/`write_files` in Shopify Admin → Develop apps → Configuration and provided a regenerated Admin API token (`shpat_...`). Verified the new token connects correctly to the store, but `currentAppInstallation.accessScopes` still only reports the original `products`/`metaobjects`/`price_rules` scopes — the new scopes have not propagated via the API after two re-checks. Did not persist the new token to `.env` per project rule (told the client what to add instead of editing it myself).
+- **Status:** client asked to stop chasing the scope issue for now and instead get the 4 generated images to them directly. Copied all 4 PNGs to `~/Downloads/cwf-blog-cover-images/` with a companion `ALT-TEXT.txt` mapping each filename to its post title and ready-to-paste alt text, so they can upload manually in Shopify Admin's blog editor.
+- **Next:** if revisiting the Admin API scope automation later — re-check `currentAppInstallation.accessScopes` with the current `SHOPIFY_ADMIN_TOKEN`; if still missing `read_content`/`write_content`/`read_files`/`write_files`, the scope save in Shopify Admin isn't taking effect and needs investigating on the Shopify side (not a code issue).
+
+## 2026-11-28 — Generated blog cover images; blocked on Admin API scopes
+
+- **Changed:** checked all 11 blog posts on the `craftedwood` SEO Audits dashboard (craftwoodfurniture.co.uk) — 4 had no cover image, 7 shared only 3 recycled images across unrelated topics. Generated one on-brand photorealistic cover image per missing post (ElevenLabs Creative `gpt-image-2.5-sunburst`, ~190 credits each, 760 total) using the downloaded product photos' subjects (floating shelves, mantel beams) and the DESIGN.md imagery style (warm tones, natural light, real UK interiors, no text/people). Saved to `_docs/blog-cover-images/`.
+- **Status:** could not apply them — tried uploading to Shopify's Files CDN and setting `coverImageUrl`/live blog article images, but `SHOPIFY_ADMIN_TOKEN` only has `write_products`/metaobject scopes (confirmed via `currentAppInstallation.accessScopes`), not `write_content`/`write_files`. No app config file (`shopify.app.toml`) in this repo — it's a manually-configured custom app, so scopes must be added by the client directly in Shopify Admin.
+- **Next:** waiting on the client to add `read_content`/`write_content`/`read_files`/`write_files` scopes to the custom app (Shopify Admin → Develop apps → Configuration) and confirm. Once done: upload the 4 images to Shopify's CDN, set them as the live article images, and update the SEO dashboard's `coverImageUrl`/`coverImageAlt` via `update_post`. The 7-posts-sharing-3-images issue is noted but out of scope for this pass.
+
+## 2026-11-27 — Downloaded product images for blog/article use
+
+- **Changed:** pulled all 16 products from Shopify Admin API (`/admin/api/2026-01/products.json`), excluded the 2 surcharge line-items (no images) and the 2 hidden helper/picker products (`coat-racks`, `aaa-types-of-corbels`). Downloaded all 71 product images for the remaining 12 real catalog products into `_docs/product-images/<handle>/`, organized per product. Verified all files are valid JPEGs (22MB total), no broken downloads.
+- **Status:** images ready as references for future blog/article content.
+- **Next:** user plans to use Growly MCP (image-generation) later to generate blog header/article images using these product photos as references — not done yet, no action taken this session beyond downloading.
+
+## 2026-11-26 — Merchant Center image fix (Craftwood ADS)
+
+- **Changed:** reviewed Craftwood + Craftwood ADS WhatsApp groups (today/yesterday). Hooks/corbels picker issue was already fixed in-session by the user before this check. New issue found: 3 products flagged "Inappropriate image [GB]" in Merchant Center — root cause was burned-in text captions ("Sanded"/"Lightly Worked"/"Heavily Worked") on old Etsy-sourced photos, plus an eBay-review screenshot on Solid Oak Mantel Beam. Removed all 7 flagged images via Admin GraphQL `fileDelete`; clean photos remain on all 3 products.
+- **Status:** CRM task logged as done (CraftWood/WoodFurniture project). Merchant Center disapproval case itself still open — client getting only automated support replies.
+- **Next:** confirm Merchant Center clears the per-product flags on its next re-crawl; separately resolve the account-level disapproval case / support contact issue.
+
+## 2026-11-26 — Dashboard sync and tracking check
+
+- **Changed:** seo-audits `craftedwood` updated (4 posts, 4 task changes, 2 new tasks). OpenSEO key pages restored after a failed www switch; research log corrected.
+- **Status:** tracking verified correct (rank tracker, Search Console property, brand). Audit capped at 50 pages.
+- **Next:** press "Sync now" on the dashboard Rankings and Comparisons pages; owner inputs for the backlink pitches; re-measure 2026-11-30.
+
+## 2026-11-26 — Architecture docs incremental sync
+
+- **Changed:** `architecture/codebase-map.md` synced_commit `e387cd5` → `b18f355` (internal helper product hiding); `deepening-candidates.md` candidate 8.
+- **Conflict:** code comment says helper products must stay published to Wood Headless; [[status]] says they were unpublished there. Confirm in Admin.
+- **Next:** `integrations.md`, `decisions-from-chat.md` not refreshed; chat/CRM skipped.
 
 ## 2026-11-25 — Architecture docs incremental sync
+
 - **Changed:** `architecture/codebase-map.md` synced_commit `8c8428d` → `e387cd5` (cache, llms-full, robots, structuredData, site rows).
 - **Next:** `deepening-candidates.md`, `integrations.md`, `decisions-from-chat.md` not refreshed; chat/CRM skipped.
 
 ## 2026-11-25 — Publish guides, SKU scoping
+
 - **Changed:** 4 guides published live in Shopify (verified 200 + canonical). www link fix on 3 guides, 3 shelf keywords added to rank tracker (earlier turn).
 - **Status:** SKU backfill applied and read back: 7,158 variants, 0 mismatches, 0 empty. Prefixes FS, FSB, FP, MB, MBF, MBC, CT, BT, DS; colours WHT/LGR/GRY/DRK/OLD/CLR; fixings HID/BLK.
 - **Next:** resolve shelves lead-time wording (5 to 10 working days vs up to 5 days); commit vault notes.
 
 ## 2026-11-24 — Architecture docs incremental sync
+
 - **Changed:** `architecture/codebase-map.md` synced_commit `e74bed1` → `8c8428d`; `organizationJsonLd` row notes alternateName array.
 - **Next:** none; chat/CRM decisions not refreshed this run.
 
 ## 2026-11-24 — SEO rankings review + brand schema
+
 - **Changed:** `organizationJsonLd()` `alternateName` now lists 3 brand variants (uncommitted). Committed locally: docs sync (`3528f59`) and codex hooks/TASKS.md (`3b337c6`); push failed twice with GitHub 500, 2 commits ahead of origin.
 - **Findings:** SEO subagent report (craftedwood): site is new in Google, 1 referring domain, shelves collection 829 impressions/0 clicks, apex/www split still indexed. Backlink target list being written to `obsidian/seo/backlink-targets.md`.
 - **Next:** retry push, commit schema change, link building, shelves/fireplace collection guides, re-measure 2026-11-30.
 
 ## 2026-11-24 — Architecture incremental sync
+
 - **Changed:** `architecture/codebase-map.md` (site.ts line refs, synced_commit → e74bed1). No structural change: commit e74bed1 was copy-only.
 - **Status:** WhatsApp/CRM chats skipped on this automated run.
 
