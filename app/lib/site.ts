@@ -19,6 +19,9 @@ export function isPublicHost(hostname: string): boolean {
 export const COMPANY = {
   legalName: 'CRAFTWOOD FURNITURE LTD',
   companyNumber: '11805480',
+  /** Year the workshop started, as published on the About page. The limited
+   *  company followed in 2019. */
+  makingSince: 2017,
   vatNumber: 'GB 367201410',
   address: {
     street: '17 Sherwood Street',

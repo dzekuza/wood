@@ -23,6 +23,7 @@ export function organizationJsonLd() {
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     legalName: COMPANY.legalName,
+    foundingDate: String(COMPANY.makingSince),
     // Customers and search queries write the name several ways ("craftwood").
     alternateName: ['CraftWood Furniture', 'CraftWoodFurniture', 'CraftWood'],
     url: getCanonicalUrl('/'),

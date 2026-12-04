@@ -19,31 +19,33 @@ import {ETSY_SHOP_RATING} from '~/data/etsy-ratings';
 import {seoMeta} from '~/lib/seo';
 import {aboutPageJsonLd, breadcrumbJsonLd, organizationJsonLd} from '~/lib/structuredData';
 
+/** Default copy. It matches the published page, so a failed page-content load
+ *  never falls back to claims the shop has not confirmed. */
 const ABOUT_PILLARS = [
   {
-    title: 'Timber first',
-    body: 'Every piece starts with solid hardwood chosen for grain, movement, and repairability. No veneers, no shortcuts, no flat-pack logic.',
+    title: 'Solid oak, nothing else',
+    body: 'Every piece starts with solid European oak, chosen for its grain and character. No veneers, no MDF, no chipboard.',
   },
   {
-    title: 'Joinery that shows',
-    body: 'Mortise-and-tenon frames, draw-bored joints, and hand-finished edges are part of the design, not hidden behind trim.',
+    title: 'Made to your size',
+    body: 'Choose your size, a surface style from smooth sanded to heavily worked, and one of six oil finishes. We shape and finish each piece to your order.',
   },
   {
-    title: 'Built to stay in use',
+    title: 'Built to last',
     body: 'We make furniture for daily wear, future repairs, and long ownership rather than seasonal replacement.',
   },
 ];
 
 const ABOUT_FACTS = [
-  {value: '≤5', label: 'days to dispatch, then 2–3 working days delivery'},
-  {value: STORE_REVIEW_COUNT.toLocaleString('en-GB'), label: `verified Etsy reviews (${ETSY_SHOP_RATING.average.toFixed(1)}★)`},
+  {value: 'up to 5', label: 'days to dispatch, then 2–3 working days delivery'},
+  {value: String(COMPANY.makingSince), label: 'making oak furniture since'},
   {value: '6', label: 'oak oil finishes to choose from'},
   {value: '£0', label: 'UK delivery, on every order'},
 ];
 
 const ABOUT_TITLE = `About the Workshop | ${SITE_NAME}`;
 const ABOUT_DESCRIPTION =
-  'Meet the workshop behind Craft Wood Furniture and learn how each solid-timber piece is joined, finished, and built for long ownership.';
+  'Craft Wood Furniture has made solid oak furniture in Tonypandy, South Wales since 2017: mantel beams, shelves, coat racks and tables, made to order.';
 
 export const meta: Route.MetaFunction = () =>
   seoMeta({
@@ -74,14 +76,15 @@ export default function AboutPage() {
           <div className="archive-wrap">
             <div className="archive-hero-inner">
               <EditableText as="h1" className="archive-hero-title" field="about.hero.heading">
-                Made slowly, by hand.
+                Made by hand, at Craft Wood Furniture.
               </EditableText>
             </div>
             <EditableText as="p" className="archive-hero-blurb" field="about.hero.blurb">
-              Craft Wood Furniture is a small workshop. We build solid-timber
-              furniture the old way: careful stock selection, visible joinery, and finishes meant to age
-              well in lived-in rooms.
-            </EditableText>
+                We’ve been making solid oak furniture in Tonypandy, South Wales since 2017, and
+                became CRAFTWOOD FURNITURE LTD in 2019. We make oak mantel beams, shelves, coat racks
+                and tables to order. Choose your dimensions and finish for a practical piece with its own
+                natural character.
+              </EditableText>
           </div>
         </div>
 
@@ -93,13 +96,14 @@ export default function AboutPage() {
                   Furniture should feel honest before it feels impressive.
                 </EditableText>
                 <EditableText as="p" field="about.story.body1">
-                  We build pieces that show their material, their structure, and the time they took to make.
-                  You can see the joins, feel the handwork, and repair them decades later.
-                </EditableText>
+                We make solid oak pieces that let the timber speak for itself: the grain, the knots
+                  and the character of every board. Each mantel beam, shelf and coat rack is cut, shaped,
+                  sanded and oiled in our workshop in Tonypandy, South Wales, to the size and finish you choose.
+              </EditableText>
                 <EditableText as="p" field="about.story.body2">
-                  That means fewer hidden fixings, fewer synthetic surfaces, and more attention to proportion,
-                  timber movement, and how a room changes around a piece over time.
-                </EditableText>
+                Where a piece needs brackets, hooks, legs or fixings, we use simple, sturdy hardware
+                  that does its job and keeps the focus on the oak.
+              </EditableText>
               </div>
               <div className="story-panel">
                 {ABOUT_FACTS.map((fact, index) => (
@@ -130,8 +134,8 @@ export default function AboutPage() {
             <div className="shead">
               <div>
                 <EditableText as="h2" className="title" field="about.pillars.heading">
-                  A small bench, a short material chain, and zero rush.
-                </EditableText>
+                A small workshop. Made to order. Delivered in days.
+              </EditableText>
               </div>
             </div>
             <div className="story-pillars">
@@ -198,12 +202,12 @@ export default function AboutPage() {
             <div className="story-cta">
               <div>
                 <EditableText as="h2" className="title" field="about.cta.heading">
-                  See the timber, the bench, and the work in progress.
-                </EditableText>
+                Questions about a size or finish?
+              </EditableText>
                 <EditableText as="p" field="about.cta.blurb">
-                  We welcome appointments for commissions, material reviews, and in-person viewings of current
-                  pieces nearing completion.
-                </EditableText>
+                We’re happy to help you choose the right size, finish or surface style, or to quote
+                  for a custom length. Email us and we’ll usually reply within one working day.
+              </EditableText>
               </div>
               <div className="story-cta-actions">
                 <Link to="/contact" className="btn btn-primary btn-pill">
