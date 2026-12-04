@@ -118,7 +118,7 @@ export function Header({
       <AnnouncementBar />
       <div className="header-topbar">
         <NavLink prefetch="intent" to="/" className="header-logo" end>
-          <img src="/darkwood.svg" alt={shop.name} />
+          <img src="/darkwood.svg" alt={shop.name} width={679} height={192} />
         </NavLink>
 
         <HeaderMenu

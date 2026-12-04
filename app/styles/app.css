@@ -1,3 +1,6 @@
+/* Inlined at build time, so the reset is not a second render-blocking request.
+   It stays first to keep the same cascade order. */
+@import "./reset.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";

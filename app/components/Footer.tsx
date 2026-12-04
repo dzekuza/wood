@@ -78,6 +78,8 @@ export function Footer({
                     src="/logo.svg"
                     alt={header.shop.name}
                     className="footer-logo-img"
+                    width={679}
+                    height={192}
                   />
                 </NavLink>
                 <p className="footer-tagline">
