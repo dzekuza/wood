@@ -8,3 +8,7 @@
 - 2026-11-23: seo-audits `latest` rank is null for all keywords because the dashboard sync is manual; read OpenSEO get_rank_tracker instead (last check 2026-11-16: 3 keywords ranked, rest not in top 40).
 - 2026-11-23: competitor backlink profiles (Off the Grain 238 RD, Celtic Timber 895, Traditional Beams 381) are mostly low-quality blogspot/web.app links; own site has 1 backlink (spam 45) and 1 RD. A few quality UK links (directories, regional press) matter more than volume.
 - 2026-11-23: get_ai_visibility_results is ~70k chars; save-to-file then jq.
+- 2026-12-04: live /about copy is published page content; code defaults only show if that load fails, so check both.
+- 2026-12-04: curl with a browser User-Agent gets 403 from the storefront; default curl and Googlebot UA get 200.
+- 2026-12-04: a symlinked node_modules in a git worktree breaks the workerd load; run npm ci --legacy-peer-deps in the worktree.
+- 2026-12-04: GA4 purchase item ids (shopify_ZZ_...) differ from view/cart ids (gid://shopify/Product/...), so item funnels do not join.
