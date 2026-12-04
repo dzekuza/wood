@@ -12,3 +12,5 @@
 - 2026-12-04: curl with a browser User-Agent gets 403 from the storefront; default curl and Googlebot UA get 200.
 - 2026-12-04: a symlinked node_modules in a git worktree breaks the workerd load; run npm ci --legacy-peer-deps in the worktree.
 - 2026-12-04: GA4 purchase item ids (shopify_ZZ_...) differ from view/cart ids (gid://shopify/Product/...), so item funnels do not join.
+- 2026-12-04: hydrogen preview renders in the host time zone; run it with TZ=UTC to reproduce production date hydration errors.
+- 2026-12-04: the chrome-devtools browser is shared between parallel agents and its traces record other tabs; measure with per-page PerformanceObserver instead.
