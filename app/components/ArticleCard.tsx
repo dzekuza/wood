@@ -1,5 +1,6 @@
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
+import {formatArticleDate} from '~/lib/formatDate';
 
 export type ArticleCardData = {
   handle: string;
@@ -30,11 +31,7 @@ export function ArticleCard({
    *  so heading levels do not skip. */
   headingLevel?: 'h2' | 'h3';
 }) {
-  const publishedAt = new Intl.DateTimeFormat('en-GB', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(new Date(article.publishedAt));
+  const publishedAt = formatArticleDate(article.publishedAt);
 
   return (
     <Link

@@ -15,6 +15,7 @@ import {
   faqJsonLd,
 } from '~/lib/structuredData';
 import {editorialCache} from '~/lib/cache';
+import {formatArticleDate} from '~/lib/formatDate';
 
 export const meta: Route.MetaFunction = ({data, params}) => {
   const article = data?.article;
@@ -122,11 +123,7 @@ export default function Article() {
   const {title, image, contentHtml, author} = article;
   const related = ARTICLE_RELATED_LINKS[article.handle];
 
-  const publishedDate = new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(new Date(article.publishedAt));
+  const publishedDate = formatArticleDate(article.publishedAt);
 
   return (
     <div className="archive-page">
