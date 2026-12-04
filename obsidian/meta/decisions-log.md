@@ -1,12 +1,47 @@
 ---
 tags: [meta, decision]
-updated: 2026-10-27
+updated: 2026-12-04
 ---
 
 # Decisions Log (ADRs)
 
 Architecture Decision Records. Each entry captures a choice, its context, and its
 consequences. Use [[templates/adr-note]] for new entries. Newest first.
+
+---
+
+## ADR-0028 — Site top bar reads a new Storefront-public `announcement_bar` metaobject, not the Admin-only `page_content` pattern (2026-12-04)
+
+**Context.** The client asked for a thin, admin-controllable (on/off, text,
+link) promo bar above the header, on every page. Two Admin-editable-content
+conventions already exist in this codebase: `home_page` (singleton
+metaobject, Storefront-public, typed fields, code-side fallbacks) and
+`page_content` (Admin-API-only, draft/publish workflow, used by the inline
+edit toolbar). The new bar needed neither drafts nor the toolbar's
+preview/publish UI — just a flat on/off/text/link control a merchant flips
+directly in Admin.
+
+**Decision.** New singleton metaobject `announcement_bar` (handle `main`),
+modelled on `home_page`: `enabled` (boolean), `message`
+(single_line_text_field), `link` (url), with `access.storefront = PUBLIC_READ`
+so `app/root.tsx`'s loader reads it straight off the Storefront API alongside
+`HEADER_QUERY`, no Admin API round trip per request. `admin` access was left
+unset — Shopify rejects an explicit `admin` access override on a type that
+isn't `$app:`-reserved (`ADMIN_ACCESS_INPUT_NOT_ALLOWED`), same as every
+other custom-app-owned type in this store. See [[announcement-bar]].
+
+**Consequences.** The bar has no draft/preview step: an Admin edit is live on
+the next uncached Storefront request (`CacheShort`), which is the whole
+point — simpler than `page_content` for a single global on/off switch, but
+unlike the inline toolbar there's no "preview before publish". Default seeded
+`enabled: false`, so the feature ships dark until the client turns it on in
+Admin → Content → Metaobjects. Verified end-to-end with a direct Storefront
+API call (enabled → read back with message + link → reset to disabled)
+rather than a logged-in `shopify hydrogen dev` preview — this machine's
+Shopify CLI partner session had expired and re-authenticating is the client's
+own Shopify account action, not something to do unprompted.
+
+---
 
 ---
 
@@ -25,7 +60,7 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 > **Superseded 2026-10-29** by ADR-0021: Merchant Center needs the page, button and JSON-LD to show one price, so the PDP now opens on the cheapest available variant.
 
 **Decision.** Hydrogen still resolves the first available variant (price/stock
-work), but `ProductForm` only *displays* an option as selected once the shopper
+work), but `ProductForm` only _displays_ an option as selected once the shopper
 picks it or the URL names it. Until then the PDP price is `priceRange.minVariantPrice`
 prefixed "From", matching the product card — until any option is picked, then the
 selected variant's real price.
@@ -193,6 +228,7 @@ exclusive components (`ProductCarousel`, `FeaturedPicks`, `OakBenefits`,
 an `EditableText` call before this.
 
 **Consequences / things worth knowing:**
+
 - A heading that used an inline `<em>` for a stressed word (About's
   "Cotswolds", Contact's "room in mind", Categories' "Categories") lost that
   emphasis — `EditableText`'s `children` prop is a plain `string`
@@ -251,7 +287,7 @@ restriction on this shop, not an invalid mutation. The definition must be
 created with **no** `access` field (defaults to `admin:
 PUBLIC_READ_WRITE, storefront: NONE`), then a **separate**
 `metafieldDefinitionUpdate` call grants `access: {storefront: PUBLIC_READ}` —
-that combination *is* accepted post-creation. Storefront read is required:
+that combination _is_ accepted post-creation. Storefront read is required:
 without it, the Storefront API token used by this Hydrogen build can't see
 the value at all, and `sliderOptions` silently stays `null` for every
 product. The setup script does both calls, in that order, and is safe to
@@ -280,7 +316,7 @@ Solid Oak Block "Colour" option via the Admin GraphQL API
 `linkedMetafieldValue`) succeeded with no `userErrors`, correctly linked the
 option, and preserved the original value names — but `ProductOptionValue.swatch`
 still resolved to `null` on the Storefront API afterwards, for this option
-*and* for the pre-existing (already "working" per the earlier changelog entry)
+_and_ for the pre-existing (already "working" per the earlier changelog entry)
 Oil Colour option. Re-linking to Shopify's standard `shopify.color-pattern`
 metafield (the one the Admin UI's own picker uses) was outright rejected
 (`INVALID_METAFIELD_VALUE_FOR_LINKED_OPTION`).
@@ -304,7 +340,7 @@ trying to script it end-to-end.
 > A follow-up did successfully bypass `ProductOptionValue.swatch` entirely by
 > reading the real photographed finish images straight off the product's
 > `custom.oil_colour`/`custom.colour` metafields via `references { nodes {
-> ... on Metaobject { field(key: ...) } } }` — this genuinely worked (verified
+... on Metaobject { field(key: ...) } } }` — this genuinely worked (verified
 > real photos for Clear/Old Oak/Dark/Grey). It was reverted anyway on user
 > feedback ("wrong images") in favour of a **static local fallback**:
 > `getSwatchTexture()` in `~/lib/swatches.ts` reassigns the six
@@ -325,7 +361,7 @@ trying to script it end-to-end.
 free-text list of ids (`workingType`, `heightAllowance`). Three problems for a
 merchant handover: a new add-on type needed a developer and a deploy; a typo in
 the id silently dropped the group with no feedback; and an unset metafield meant
-*all* groups, so any new group appeared on every product at once. A new
+_all_ groups, so any new group appeared on every product at once. A new
 surcharge product also leaked into listings until its handle was added to a
 hardcoded `HIDDEN_PRODUCT_HANDLES` array.
 
@@ -340,7 +376,7 @@ Two consequences fell out for free: the references expand inside the existing
 PDP query, **removing a whole Storefront round trip** (`UPSELL_SURCHARGES_QUERY`
 is gone), and group ids are now product gids, stable across renames.
 
-Opt-in replaces opt-out: unset now means *no* add-ons. All 11 catalog products
+Opt-in replaces opt-out: unset now means _no_ add-ons. All 11 catalog products
 were backfilled with both add-ons so the storefront was unchanged at cutover.
 
 Rejected: keeping code-defined groups and just adding `choices` validation to
@@ -380,7 +416,7 @@ deviations from the kit:
    and `.confirm-dialog-*` live in `app.css` on brand tokens, per the repo's UI
    rules.
 
-`EditableText` also takes the *resolved* value as `children` rather than a
+`EditableText` also takes the _resolved_ value as `children` rather than a
 literal default, which is what layers this cleanly on top of the existing
 `home_page` metaobject ([[../frontend/homepage-content|homepage-content]])
 instead of competing with it.
@@ -394,13 +430,13 @@ this metaobject has to repeat that check. And a published field stops tracking
 
 ---
 
-## ADR-0010 — The homepage review *count* is a signed-off constant; only the average is derived
+## ADR-0010 — The homepage review _count_ is a signed-off constant; only the average is derived
 
 **Context.** `aggregateRatings()` reads every product's
 `reviews.product_reviews` metafield and produced both halves of the homepage
 headline — `4.9 · 166 reviews` in the testimonials head and `4.9 (166) reviews
 from Etsy customers` in the hero badge. 166 is the number of reviews that were
-*synced onto products*, not the shop's lifetime Etsy total (~1.4k). The badge
+_synced onto products_, not the shop's lifetime Etsy total (~1.4k). The badge
 says "from Etsy customers", so 166 reads as an understatement of the shop's
 whole trading history, not as a catalogue statistic.
 
@@ -448,7 +484,7 @@ indexing, this decision has to be revisited in favour of path prefixes.
 
 The switcher validates the posted country against
 `localization.availableCountries` before storing it. An unsupported market makes
-*every* subsequent Storefront query throw, so an unvalidated value would take
+_every_ subsequent Storefront query throw, so an unvalidated value would take
 the whole site down, not just the switcher.
 
 ---
@@ -496,8 +532,8 @@ Shopify store do.
 exchange, the store owner always approves what becomes publicly visible before it
 goes live, rather than discovering it after the fact.
 
-**Amended 2026-08-26.** Confirming *intent* is not enough — the agent must also
-confirm *which shop it is talking to* before any Admin API write. The homepage
+**Amended 2026-08-26.** Confirming _intent_ is not enough — the agent must also
+confirm _which shop it is talking to_ before any Admin API write. The homepage
 metaobject work (ADR-0004) was written to an entirely different store because the
 MCP connector was authorized elsewhere and nothing checked. Run `get-shop-info`
 and spot-check `shop { id }` against `102713426262` plus a product title first;
@@ -563,7 +599,7 @@ metaobjects at all degrades to the last-known-good copy.
 **Consequences.** Content edits no longer need a deploy, and the hero slide count
 becomes a merchant decision rather than a constant. The cost is two sources for
 the same string: the defaults will drift from admin over time and are explicitly
-*not* the source of truth once the metaobject resolves — [[homepage-content]]
+_not_ the source of truth once the metaobject resolves — [[homepage-content]]
 says so at the top of the defaults block. The alternative, failing loudly on
 missing content, would have made the homepage hostage to a single API call.
 
@@ -606,7 +642,7 @@ Shopify Admin point at generic resources (e.g. a "Contact" `PAGE` item
 resolves to `/pages/contact`), which may not match a route this app has
 customized (`/contact` is a bespoke contact-form page, not the generic
 `pages.$handle` renderer) — this repo already had a redirect
-(`pages.contact.tsx` → `/contact`) covering that case, but a *new* menu item
+(`pages.contact.tsx` → `/contact`) covering that case, but a _new_ menu item
 pointing at a Shopify Page with a bespoke-route collision would need the
 same treatment.
 
@@ -639,7 +675,7 @@ that fed it (`EXCLUDE_HIDDEN_PRODUCTS_QUERY`) is no longer needed since
 `FeaturedPicks.tsx` (both only used by the separate `landing-oak.tsx` demo
 route, fed by its own `PopularProductsLandingOakQuery`) were typing their
 `products` prop against `PopularProductsQuery['products']['nodes']` —
-reaching into *this* file's query purely because the shape happened to
+reaching into _this_ file's query purely because the shape happened to
 match structurally, not because of any real relationship. Changing this
 query's shape broke both, with no import connecting them to make that
 obvious. Retyped both against the fragment-level
@@ -670,6 +706,7 @@ section) and instead always showed newest-first.
 **Decision.** Added a `featured` option to the shared `SORT_OPTIONS` /
 `SortValue` (`SortDropdown.tsx`) and made it the default on both collection
 routes:
+
 - `collections.$handle.tsx` maps `featured` → `sortKey: COLLECTION_DEFAULT`
   (no explicit sort key would do the same, but the enum literal makes the
   intent explicit) — this defers entirely to the collection's own

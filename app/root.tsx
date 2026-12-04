@@ -13,6 +13,7 @@ import {
 import type {Route} from './+types/root';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import {SEARCH_SUGGESTIONS_QUERY} from '~/lib/searchSuggestions';
+import {buildTopBarContent, TOP_BAR_QUERY} from '~/lib/topBar';
 import {EXCLUDE_HIDDEN_PRODUCTS_QUERY} from '~/lib/upsells';
 import appStyles from '~/styles/app.css?url';
 import {GoogleAnalytics} from './components/GoogleAnalytics';
@@ -75,7 +76,12 @@ export function links() {
     })),
     {rel: 'icon', href: '/favicon.ico', sizes: '48x48'},
     {rel: 'icon', type: 'image/png', href: '/favicon-48.png', sizes: '48x48'},
-    {rel: 'icon', type: 'image/png', href: '/favicon-192.png', sizes: '192x192'},
+    {
+      rel: 'icon',
+      type: 'image/png',
+      href: '/favicon-192.png',
+      sizes: '192x192',
+    },
     {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
   ];
 }
@@ -116,17 +122,25 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context}: Route.LoaderArgs) {
   const {storefront} = context;
 
-  const [header] = await Promise.all([
+  const [header, topBarData] = await Promise.all([
     storefront.query(HEADER_QUERY, {
       cache: storefront.CacheLong(),
       variables: {
         headerMenuHandle: 'main-menu', // Adjust to your header menu handle
       },
     }),
+    // The bar is cosmetic — a missing/unconfigured metaobject renders no bar
+    // rather than failing the whole page.
+    storefront
+      .query(TOP_BAR_QUERY, {cache: storefront.CacheShort()})
+      .catch((error: Error) => {
+        console.error(error);
+        return undefined;
+      }),
     // Add other queries here, so that they are loaded in parallel
   ]);
 
-  return {header};
+  return {header, topBar: buildTopBarContent(topBarData)};
 }
 
 /**

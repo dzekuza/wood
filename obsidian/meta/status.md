@@ -1,6 +1,6 @@
 ---
 tags: [meta, status]
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Current status — wood
@@ -22,6 +22,7 @@ updated: 2026-11-24
 > - SEO: backlink target list in progress (`obsidian/seo/backlink-targets.md`); next rank check 2026-11-30. Rank-tracker additions (3 shelf keywords) awaiting approval.
 > - Merchant Center disapproval case: client/ads team still only getting an automated support reply, no case-ID-specific response yet (ads/support process issue, not code — see Craftwood ADS group).
 > - **GSC indexing fixes (2026-12-04)**: added `Disallow: /__manifest` to `app/routes/[robots.txt].tsx`; the `/articles/:handle` → `/blogs/news/:handle` 301 redirect proposed in `SEO-INDEX-FIXES.md` already existed (`app/routes/articles.$handle.tsx`). Fixed the local environment (npm install-scripts gate blocking `workerd`'s postinstall) so typecheck/dev preview worked; both verified live. Committed in `99ee657`, pushed. In Search Console: resubmitted `sitemap.xml` (was already "Success", 35 pages), clicked "Validate fix" on the `/articles/...` 404 row ("Validation started" — can take days to weeks), and requested indexing for `/blogs/news/oak-floating-shelves-thickness-depth-length` (added to priority crawl queue; reported "URL is unknown to Google"/"No referring sitemaps detected", expected to clear once Google reprocesses the sitemap). Checked the internal-linking item: already done and live (commit `eaaca16`, pre-dates this report) — `app/lib/internalLinks.ts`/`collectionContent.ts` link the post from the `solid-oak-shelves` collection, both shelf PDPs, and 5 other blog articles. No code change was needed. Still open: confirm the 6 robots-blocked URLs, sample canonical/redirect groups.
+> - **New: site top bar (2026-12-04)**: built `SiteTopBar`, an admin on/off/text/link promo strip above `<Header>`, backed by a new `announcement_bar` Storefront-public metaobject (same read mechanism as `home_page`, no draft step). `npm run typecheck` clean; verified end-to-end with a direct Storefront API round trip, not a logged-in dev-server preview (this machine's `shopify` CLI partner session had expired — re-auth is the client's own account action, not done unprompted). Default seeded **disabled**. **Not committed** — see "Blockers" below. Docs: [[announcement-bar]], [[decisions-log]] ADR-0028.
 
 ## Current focus
 
@@ -59,6 +60,7 @@ Working through a batch of client (Mindaugas) requests from the Craftwood WhatsA
 ## Blockers & open questions
 
 - `SHOPIFY_ADMIN_TOKEN` lacks `read_content`/`write_content` (blog articles) and `read_files`/`write_files` (CDN uploads) scopes — blocks pushing generated blog cover images live. Needs the client to add these scopes in Shopify Admin → Develop apps → Configuration; a token reissue may follow (new token goes in `.env`, not chat).
+- This machine's `shopify` CLI partner login has expired (`shopify hydrogen dev` now prompts a fresh device-code browser login). Not blocking code work — Admin/Storefront API scripts use `SHOPIFY_ADMIN_TOKEN`/`PUBLIC_STOREFRONT_API_TOKEN` directly and don't need it — but a live `npm run dev` preview needs someone to complete that one-time login in a real browser first.
 - The Shopify Admin MCP connector is now working and confirmed connected to the right store (Craft Wood Furniture / `wood-123252.myshopify.com`) — the earlier "needs reconnecting" note is stale. It does, however, hard-block destructive mutations like `publishableUnpublish` as a safety policy, so product unpublish/hide actions must be done manually in Admin.
 
 ## Environment

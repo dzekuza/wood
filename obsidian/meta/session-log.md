@@ -1,6 +1,6 @@
 ---
 tags: [meta, session-log]
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Session log
@@ -9,6 +9,13 @@ Append-only record of **what each working session changed and where it left the
 project**. Newest first. Keep entries short (3–6 lines). Notable user-facing or
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
+
+## 2026-12-04 — Site top bar (admin on/off/text/link) above the header
+
+- **Changed:** added `SiteTopBar` (`app/components/SiteTopBar.tsx`), rendered before `<Header>` in `PageLayout` on every route. Backed by a new `announcement_bar` singleton metaobject (`enabled`/`message`/`link`), Storefront-public read access, created via `scripts/setup-announcement-bar-metaobject.mjs` and seeded disabled. `app/lib/topBar.ts` holds the query/types/parser; `app/root.tsx`'s loader fetches it in parallel with `HEADER_QUERY` and `.catch()`s it so an unreachable metaobject can't 500 the page. CSS in `app/styles/app.css` (`.site-top-bar`), not sticky — sits above the sticky `.header` in normal flow.
+- **Verified:** `npm run codegen` + `npm run typecheck` both clean. Couldn't get a logged-in `shopify hydrogen dev` browser preview — this machine's Shopify CLI partner session had expired and re-authenticating is the client's own account action — so verified the feature end-to-end with a direct Storefront API round trip instead: enabled the metaobject with a message+link via Admin GraphQL, confirmed the Storefront API returned exactly what `TOP_BAR_QUERY`/`buildTopBarContent()` expect, then reset it to disabled.
+- **Status:** not committed yet — awaiting the user's OK per their standing instruction. Docs: [[announcement-bar]], [[decisions-log]] ADR-0028, [[changelog]], [[status]].
+- **Next:** once approved, commit + push; client can then flip **Enabled** on the `announcement_bar` → `main` entry in Admin → Content → Metaobjects. If a live browser preview is still wanted, someone needs to complete the `shopify` CLI's device-code login first.
 
 ## 2026-12-04 — GSC indexing fixes pushed + Search Console cleanup
 

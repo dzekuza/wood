@@ -597,6 +597,16 @@ export type SearchSuggestionsQuery = {
   };
 };
 
+export type TopBarQueryVariables = StorefrontAPI.Exact<{[key: string]: never}>;
+
+export type TopBarQuery = {
+  topBar?: StorefrontAPI.Maybe<{
+    enabled?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
+    message?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
+    link?: StorefrontAPI.Maybe<Pick<StorefrontAPI.MetaobjectField, 'value'>>;
+  }>;
+};
+
 export type LlmsFullCatalogQueryVariables = StorefrontAPI.Exact<{
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
   language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
@@ -2682,6 +2692,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  fragment SearchSuggestionProduct on Product {\n    id\n    handle\n    title\n    tags\n    priceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    compareAtPriceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    featuredImage {\n      id\n      url\n      altText\n      width\n      height\n    }\n  }\n  query SearchSuggestions(\n    $country: CountryCode\n    $language: LanguageCode\n    $query: String\n  ) @inContext(country: $country, language: $language) {\n    products(first: 8, sortKey: BEST_SELLING, query: $query) {\n      nodes {\n        ...SearchSuggestionProduct\n      }\n    }\n  }\n': {
     return: SearchSuggestionsQuery;
     variables: SearchSuggestionsQueryVariables;
+  };
+  '#graphql\n  query TopBar {\n    topBar: metaobject(handle: {type: "announcement_bar", handle: "main"}) {\n      enabled: field(key: "enabled") { value }\n      message: field(key: "message") { value }\n      link: field(key: "link") { value }\n    }\n  }\n': {
+    return: TopBarQuery;
+    variables: TopBarQueryVariables;
   };
   '#graphql\n  query LlmsFullCatalog($country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    products(first: 50, sortKey: BEST_SELLING) {\n      nodes {\n        id\n        handle\n        title\n        tags\n        description\n        seo {\n          description\n        }\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n          maxVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n      }\n    }\n    collections(first: 30) {\n      nodes {\n        handle\n        title\n        description\n      }\n    }\n    blogs(first: 5) {\n      nodes {\n        handle\n        articles(first: 50, sortKey: PUBLISHED_AT, reverse: true) {\n          nodes {\n            handle\n            title\n            publishedAt\n          }\n        }\n      }\n    }\n  }\n': {
     return: LlmsFullCatalogQuery;

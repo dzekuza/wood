@@ -3,6 +3,18 @@ tags: [meta, changelog]
 updated: 2026-12-04
 ---
 
+## 2026-12-04 — Site top bar (admin on/off/text/link) above the header
+
+Added `SiteTopBar`, rendered before `<Header>` on every route. Fully
+controlled from Admin → Content → Metaobjects via a new `announcement_bar`
+singleton metaobject (`enabled` boolean, `message` text, `link` url),
+Storefront-public read access — same read mechanism as `home_page`, no draft
+step. Default seeded **disabled**, so nothing changes on the live site until
+the client flips the switch. `npm run typecheck` clean; GraphQL round-tripped
+directly against `wood-123252`'s Storefront API (enable → verify → disable).
+Docs: [[announcement-bar]], [[decisions-log]] ADR-0028. Not committed —
+awaiting the client's OK.
+
 ## 2026-12-04 — Architecture docs incremental sync (`b6a190f`)
 
 `codebase-map.md` synced `618f491` → `b6a190f`: `formatArticleDate`, `ArticleCard`, `ProductItem` `priority`, `/__manifest` robots rule, blog loader line numbers; `tech-stack.md` `allowScripts`. No chat reading on this run.

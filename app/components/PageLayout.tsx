@@ -16,7 +16,9 @@ import {
 } from '~/components/SearchFormPredictive';
 import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
 import {SearchSuggestions} from '~/components/SearchSuggestions';
+import {SiteTopBar} from '~/components/SiteTopBar';
 import {shouldHideCollection} from '~/lib/site';
+import type {TopBarContent} from '~/lib/topBar';
 
 interface PageLayoutProps {
   cart: Promise<CartApiQueryFragment | null>;
@@ -25,6 +27,7 @@ interface PageLayoutProps {
   isLoggedIn: Promise<boolean>;
   publicStoreDomain: string;
   searchSuggestions: Promise<SearchSuggestionsQuery | null>;
+  topBar: TopBarContent;
   children?: React.ReactNode;
 }
 
@@ -36,12 +39,14 @@ export function PageLayout({
   isLoggedIn,
   publicStoreDomain,
   searchSuggestions,
+  topBar,
 }: PageLayoutProps) {
   return (
     <Aside.Provider>
       <CartAside cart={cart} />
       <SearchAside header={header} searchSuggestions={searchSuggestions} />
       <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
+      <SiteTopBar content={topBar} />
       {header && (
         <Header
           header={header}
@@ -63,16 +68,20 @@ export function PageLayout({
 
 function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
   return (
-    <Suspense fallback={<Aside type="cart" heading="YOUR BAG"><div /></Aside>}>
+    <Suspense
+      fallback={
+        <Aside type="cart" heading="YOUR BAG">
+          <div />
+        </Aside>
+      }
+    >
       <Await resolve={cart}>
         {(resolvedCart) => {
           const count = resolvedCart?.totalQuantity ?? 0;
           const heading = (
             <>
               YOUR BAG
-              {count > 0 && (
-                <span className="cart-heading-count">{count}</span>
-              )}
+              {count > 0 && <span className="cart-heading-count">{count}</span>}
             </>
           );
           return (
@@ -108,7 +117,19 @@ function SearchAside({
           {({fetchResults, goToSearch, inputRef}) => (
             <>
               <span className="search-field-icon" aria-hidden>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
               </span>
               <input
                 className="search-input"
@@ -119,78 +140,94 @@ function SearchAside({
                 ref={inputRef}
                 type="search"
               />
-              <button className="search-submit" onClick={goToSearch} aria-label="Search">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <button
+                className="search-submit"
+                onClick={goToSearch}
+                aria-label="Search"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
               </button>
             </>
           )}
         </SearchFormPredictive>
 
         <div className="predictive-search-results">
-        <SearchResultsPredictive>
-          {({items, total, term, state, closeSearch}) => {
-            const {articles, collections, pages, products, queries} = items;
+          <SearchResultsPredictive>
+            {({items, total, term, state, closeSearch}) => {
+              const {articles, collections, pages, products, queries} = items;
 
-            if (state === 'loading' && term.current) {
-              return <div>Loading...</div>;
-            }
+              if (state === 'loading' && term.current) {
+                return <div>Loading...</div>;
+              }
 
-            if (!term.current) {
+              if (!term.current) {
+                return (
+                  <SearchSuggestions
+                    categories={categories}
+                    searchSuggestions={searchSuggestions}
+                    onNavigate={closeSearch}
+                  />
+                );
+              }
+
+              if (!total) {
+                return <SearchResultsPredictive.Empty term={term} />;
+              }
+
               return (
-                <SearchSuggestions
-                  categories={categories}
-                  searchSuggestions={searchSuggestions}
-                  onNavigate={closeSearch}
-                />
+                <>
+                  <SearchResultsPredictive.Queries
+                    queries={queries}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  <SearchResultsPredictive.Products
+                    products={products}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  <SearchResultsPredictive.Collections
+                    collections={collections}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  <SearchResultsPredictive.Pages
+                    pages={pages}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  <SearchResultsPredictive.Articles
+                    articles={articles}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  {term.current && total ? (
+                    <Link
+                      onClick={closeSearch}
+                      to={`${SEARCH_ENDPOINT}?q=${term.current}`}
+                    >
+                      <p>
+                        View all results for <q>{term.current}</q>
+                        &nbsp; →
+                      </p>
+                    </Link>
+                  ) : null}
+                </>
               );
-            }
-
-            if (!total) {
-              return <SearchResultsPredictive.Empty term={term} />;
-            }
-
-            return (
-              <>
-                <SearchResultsPredictive.Queries
-                  queries={queries}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                <SearchResultsPredictive.Products
-                  products={products}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                <SearchResultsPredictive.Collections
-                  collections={collections}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                <SearchResultsPredictive.Pages
-                  pages={pages}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                <SearchResultsPredictive.Articles
-                  articles={articles}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                {term.current && total ? (
-                  <Link
-                    onClick={closeSearch}
-                    to={`${SEARCH_ENDPOINT}?q=${term.current}`}
-                  >
-                    <p>
-                      View all results for <q>{term.current}</q>
-                      &nbsp; →
-                    </p>
-                  </Link>
-                ) : null}
-              </>
-            );
-          }}
-        </SearchResultsPredictive>
+            }}
+          </SearchResultsPredictive>
         </div>
       </div>
     </Aside>
