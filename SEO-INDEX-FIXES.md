@@ -5,15 +5,15 @@ Totals: 46 indexed, 395 not indexed. Live site checked 2026-12-04.
 
 ## Summary
 
-| Reason | Pages | Verdict | Action |
-|---|---|---|---|
-| Alternate page with proper canonical | 214 | Expected | Verify only (see 2) |
-| Page with redirect | 168 | Mostly expected | Sample and verify (see 3) |
-| Blocked by robots.txt | 6 | Expected | Confirm they are sort/filter URLs (see 4) |
-| Excluded by noindex | 3 | Intentional | None, optional cleanup (see 5) |
-| Not found (404) | 1 | REAL PROBLEM | Add redirect (see 1) |
-| Crawled, not indexed | 2 | Ignore | `/__manifest`, old `/sitemap.xml` fetch (see 6) |
-| Discovered, not indexed | 1 | Minor | Internal links + request indexing (see 7) |
+| Reason                               | Pages | Verdict         | Action                                          |
+| ------------------------------------ | ----- | --------------- | ----------------------------------------------- |
+| Alternate page with proper canonical | 214   | Expected        | Verify only (see 2)                             |
+| Page with redirect                   | 168   | Mostly expected | Sample and verify (see 3)                       |
+| Blocked by robots.txt                | 6     | Expected        | Confirm they are sort/filter URLs (see 4)       |
+| Excluded by noindex                  | 3     | Intentional     | None, optional cleanup (see 5)                  |
+| Not found (404)                      | 1     | REAL PROBLEM    | Add redirect (see 1)                            |
+| Crawled, not indexed                 | 2     | Ignore          | `/__manifest`, old `/sitemap.xml` fetch (see 6) |
+| Discovered, not indexed              | 1     | Minor           | Internal links + request indexing (see 7)       |
 
 The sitemap is healthy: `/sitemap.xml` returns a valid index with products (12), pages (6), collections (7) and articles (10) = 35 URLs. `/robots.txt` references it. Only 46 indexed pages is mostly because the catalogue is small, not because of a technical fault.
 
@@ -38,6 +38,7 @@ Then in Search Console: open the URL in the 404 row and click "Validate fix".
 ## 2. Alternate page with proper canonical (214): verify
 
 Normal for Shopify/Hydrogen: variant URLs (`?variant=`, `?cursor=`, `?direction=`, tracking params) point to the clean canonical. Check:
+
 - In Search Console, open the row and inspect 3 to 5 URLs. "Google-selected canonical" should equal "User-declared canonical".
 - If many are `/collections/x/products/y` duplicates, make sure product links inside collections use `/products/y` only.
 
@@ -45,6 +46,7 @@ Normal for Shopify/Hydrogen: variant URLs (`?variant=`, `?cursor=`, `?direction=
 
 Likely causes: `http` to `https`, non-`www` to `www` (confirmed: `http://craftwoodfurniture.co.uk/` returns 301 to `https://craftwoodfurniture.co.uk/`, then to `www`), trailing slashes, and old Shopify URLs.
 Action:
+
 - Open the row and export the list. Look for any URLs that appear in the sitemap or in internal links. Those are the only ones that matter.
 - Update internal links to the final canonical form so they do not go through a redirect chain.
 - Optional: make the `http://craftwoodfurniture.co.uk` to `https://www.` redirect a single hop at the DNS or host level.
@@ -56,6 +58,7 @@ Current `robots.txt` blocks `/cart`, `/account`, `/search`, `*sort_by*`, multi-f
 ## 5. Excluded by noindex (3): intentional
 
 URLs:
+
 - `/collections/most-popular`
 - two `/collections/most-popular?direction=...&cursor=...` pagination URLs
 
@@ -72,14 +75,15 @@ Optional: if you want these to stop showing in the report, no action is needed. 
 
 `/blogs/news/oak-floating-shelves-thickness-depth-length`: returns 200, has a correct canonical, no noindex and is in the sitemap. Google just has not crawled it yet.
 Action:
+
 - Add internal links to it from related pages: the shelves collection page, the shelf product pages and related blog posts.
 - Search Console > URL Inspection > "Request indexing".
 
 ## Checklist
 
-- [ ] Add `/articles/:handle` 301 redirect, deploy, then validate the fix in Search Console
-- [ ] Add `Disallow: /__manifest` to robots.txt (optional)
-- [ ] Resubmit `https://www.craftwoodfurniture.co.uk/sitemap.xml`
+- [x] Add `/articles/:handle` 301 redirect, deploy, then validate the fix in Search Console (2026-12-04: redirect already existed; "Validate fix" clicked, Search Console shows "Validation started")
+- [x] Add `Disallow: /__manifest` to robots.txt (optional) (2026-12-04, committed `99ee657`)
+- [x] Resubmit `https://www.craftwoodfurniture.co.uk/sitemap.xml` (2026-12-04: resubmitted, was already "Success" with 35 pages)
 - [ ] Open the 6 robots-blocked URLs and confirm they are sort/filter URLs
 - [ ] Sample the 214 canonical and 168 redirect URLs for internal links that should be updated
-- [ ] Link to and request indexing for the oak-floating-shelves-thickness-depth-length post
+- [x] Link to and request indexing for the oak-floating-shelves-thickness-depth-length post (2026-12-04: indexing requested via URL Inspection, added to priority crawl queue — reported "URL is unknown to Google" / "No referring sitemaps detected", expected to clear once Google reprocesses the resubmitted sitemap. Checked internal linking: already done and live, pre-dating this report — `app/lib/internalLinks.ts`/`collectionContent.ts` (commit `eaaca16`, on `origin/main`) link this post from the `solid-oak-shelves` collection, both shelf PDPs, and 5 other blog articles' "More guides" sections. No further code change needed.)

@@ -1,6 +1,6 @@
 ---
 tags: [architecture]
-updated: 2026-11-18
+updated: 2026-12-04
 ---
 
 # Tech Stack
@@ -49,6 +49,8 @@ No database or ORM of our own; Shopify is the data store.
 | `@shopify/cli`                     | dev     | `shopify hydrogen dev/build/codegen` |
 
 Scripts: `dev`, `build`, `preview`, `lint`, `typecheck`, `codegen`.
+
+`package.json` `allowScripts` approves install scripts for pinned versions of `workerd`, `esbuild`, `unrs-resolver`, `fsevents` and `ttf2woff2` (`99ee657`); without `workerd`'s postinstall `vite.config.ts` fails to load (see [[session-log]], 2026-12-04). A version bump of these needs a new entry.
 
 ## Deliberately NOT used
 

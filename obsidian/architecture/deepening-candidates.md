@@ -28,7 +28,7 @@ Friction found at `0ecfd74`, using the improve-codebase-architecture method (hot
 - **Files:** `lib/collectionFilters.ts`, `routes/collections.$handle.tsx` (Shopify-native filters), `routes/collections.all.tsx` (local `buildLocalFilters`/`applyLocalFilters`), `CollectionFilters.tsx`
 - **Problem:** One filter interface, two adapters with different semantics because the Storefront API's top-level `products` has no `filters` argument. A rule (hide the Availability facet) was applied twice, to `/collections/all` first and then to `$handle` via `getListAndBooleanFilters`.
 - **Deletion test:** Deleting `collectionFilters.ts` would scatter URL parsing across two routes (concentrates).
-- **Evidence:** commit `f3e13e1` "remove Availability filter from collection pages"; CRM task 617639c8 (blocked, client decision on availability filter, mirror `TASKS.md` 2026-11-16); CLAUDE.md known issues.
+- **Evidence:** commit `f3e13e1` "remove Availability filter from collection pages"; CRM task 617639c8 (blocked, client decision on availability filter, mirror `TASKS.md` 2026-11-16); CLAUDE.md known issues; `ecd2ce1` added the same `priority={index === 0}` line to both collection routes.
 - **Strength:** Worth exploring
 
 ## 4. `site.ts` mixes unrelated concerns and is a high-churn file

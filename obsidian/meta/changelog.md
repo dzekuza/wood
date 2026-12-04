@@ -3,6 +3,10 @@ tags: [meta, changelog]
 updated: 2026-12-04
 ---
 
+## 2026-12-04 — Architecture docs incremental sync (`b6a190f`)
+
+`codebase-map.md` synced `618f491` → `b6a190f`: `formatArticleDate`, `ArticleCard`, `ProductItem` `priority`, `/__manifest` robots rule, blog loader line numbers; `tech-stack.md` `allowScripts`. No chat reading on this run.
+
 ## 2026-12-04 — Architecture docs incremental sync
 
 `codebase-map.md` synced `b18f355` → `618f491` (`main`): `/articles/:handle` redirect, product-page guide links, new guide links and category copy, CSP `google.co.uk`, `reset.css` import, line numbers. New deepening candidate 9 (guide links). Unmerged branch `seo/dec-2026-index-links` (`3a115e8`) not documented. No chat reading on this run.

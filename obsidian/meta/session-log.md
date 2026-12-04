@@ -10,6 +10,18 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-04 — GSC indexing fixes pushed + Search Console cleanup
+
+- **Changed:** pushed `99ee657` (robots.txt `/__manifest` disallow + npm install-scripts allowlist) and `b6a190f` (vault/docs sync) to `origin/main`. In Search Console: resubmitted `sitemap.xml` (already "Success", 35 pages), clicked "Validate fix" on the `/articles/...` 404 row ("Validation started"), requested indexing for `/blogs/news/oak-floating-shelves-thickness-depth-length` (added to priority crawl queue; Google currently reports it as unknown/no referring sitemap, expected to clear once the resubmitted sitemap is reprocessed).
+- **Status:** `SEO-INDEX-FIXES.md` checklist updated — 4 of 6 items done. Remaining: confirm the 6 robots-blocked URLs are sort/filter URLs, sample the 214 canonical / 168 redirect URL groups, and add internal links to the oak-floating-shelves post from the shelves collection/PDPs/related posts (not yet done, called out as still needed to help it get indexed).
+- **Next:** monitor Search Console for the 404 validation and indexing results over the next days/weeks. Checked the internal-linking item (user asked to add it): turned out already done and live in commit `eaaca16` (`app/lib/internalLinks.ts`/`collectionContent.ts`) — the post is linked from the `solid-oak-shelves` collection, both shelf PDPs, and 5 other blog articles. No code change made.
+
+## 2026-12-04 — Architecture docs sync to `b6a190f`
+
+- **Changed:** vault notes only: codebase-map, deepening-candidates (evidence line), tech-stack, status, changelog.
+- **Status:** app changes from `d2f9222`, `ecd2ce1`, `99ee657` documented; chat/CRM reading skipped. Edits uncommitted.
+- **Next:** refresh [[decisions-from-chat]] on a run with chat reading.
+
 ## 2026-12-04 — GSC indexing fixes: robots.txt /__manifest disallow
 
 - **Changed:** added `Disallow: /__manifest` to `app/routes/[robots.txt].tsx` per `SEO-INDEX-FIXES.md`. The proposed `/articles/:handle` 301 redirect to `/blogs/news/:handle` turned out to already exist (`app/routes/articles.$handle.tsx`) — no code change needed there, just confirmed it matches the fix. Also fixed a pre-existing local environment issue blocking all typecheck/dev-server work: npm's install-scripts gate was blocking `workerd`'s postinstall, so `vite.config.ts` failed to load. Ran `npm install-scripts approve workerd esbuild unrs-resolver fsevents ttf2woff2` then `npm rebuild workerd`; `npm run typecheck` is now clean.
