@@ -12,7 +12,13 @@ export function ContactBanner({
   return (
     <section className="demo-contact-wrap">
       <div className="demo-contact">
-        <img className="demo-contact-bg" src="/demo/contact-bg.svg" alt="" aria-hidden />
+        <img
+          className="demo-contact-bg"
+          src="/demo/contact-bg.svg"
+          alt=""
+          loading="lazy"
+          aria-hidden
+        />
 
         <div className="demo-contact-heading">
           <span className="demo-contact-divider" aria-hidden />

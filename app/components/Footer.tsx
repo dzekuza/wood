@@ -78,6 +78,7 @@ export function Footer({
                     src="/logo.svg"
                     alt={header.shop.name}
                     className="footer-logo-img"
+                    loading="lazy"
                     width={679}
                     height={192}
                   />

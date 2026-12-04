@@ -53,10 +53,14 @@ function getSwatches(product: ProductCardFragment) {
 export function ProductItem({
   product,
   loading,
+  priority = false,
   className,
 }: {
   product: ProductCardFragment;
   loading?: 'eager' | 'lazy';
+  /** The page's first card only: several high-priority images would compete
+   *  with the stylesheet that blocks the first paint on a slow connection. */
+  priority?: boolean;
   className?: string;
 }) {
   const variantUrl = useVariantUrl(product.handle);
@@ -119,7 +123,7 @@ export function ProductItem({
             aspectRatio="1/1"
             sizes="(min-width: 980px) 25vw, (min-width: 640px) 33vw, 50vw"
             loading={index === 0 ? loading : 'lazy'}
-            fetchPriority={index === 0 && loading === 'eager' ? 'high' : undefined}
+            fetchPriority={index === 0 && priority ? 'high' : undefined}
             className={`pcard-img-frame${index === activeImage ? ' is-active' : ''}`}
           />
           ),

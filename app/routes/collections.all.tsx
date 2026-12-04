@@ -185,6 +185,7 @@ export default function AllProducts() {
                       key={product.id}
                       product={product}
                       loading={index < 4 ? 'eager' : 'lazy'}
+                      priority={index === 0}
                     />
                   ))}
                 </div>

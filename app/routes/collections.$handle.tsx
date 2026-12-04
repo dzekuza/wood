@@ -232,6 +232,7 @@ export default function Collection() {
                     key={product.id}
                     product={product}
                     loading={index < 4 ? 'eager' : 'lazy'}
+                    priority={index === 0}
                   />
                 )}
               </PaginatedResourceSection>
