@@ -1,6 +1,7 @@
 import {Suspense} from 'react';
 import {Await, NavLink} from 'react-router';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
+import {CookiePreferencesButton} from '~/components/CookiePreferencesButton';
 import {SocialLinks} from '~/components/SocialLinks';
 import {
   BLOG_LABEL,
@@ -120,6 +121,7 @@ export function Footer({
                       {link.title}
                     </NavLink>
                   ))}
+                  <CookiePreferencesButton />
                 </nav>
               </div>
               <p className="footer-legal">

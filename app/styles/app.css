@@ -1561,14 +1561,25 @@ button.reset > * {
   gap: 8px 24px;
 }
 
-.footer-bottom-links a {
+.footer-bottom-links a,
+.footer-bottom-links button {
   font-size: 0.75rem;
   color: rgba(243, 239, 234, 0.35);
   text-decoration: none;
   transition: color 150ms;
 }
 
-.footer-bottom-links a:hover {
+.footer-bottom-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.footer-bottom-links a:hover,
+.footer-bottom-links button:hover {
   color: rgba(243, 239, 234, 0.7);
 }
 @media (max-width: 767px) {
@@ -6003,14 +6014,39 @@ button.pcard-img-dot.is-active {
     gap: 4px;
   }
 }
+/* Sits between two white homepage sections, so it is white edge to edge (the
+   page surface otherwise shows through as a stray band) and centred like them. */
 .demo-category-links {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 40px 40px;
+  background: #fff;
+  padding: 16px 40px 40px;
 }
 .demo-category-links .archive-related {
-  max-width: none;
-  margin-bottom: 0;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+.demo-category-links .archive-related-title {
+  margin-bottom: 16px;
+}
+.demo-category-links .archive-related ul {
+  justify-content: center;
+  gap: 8px;
+}
+.demo-category-links .archive-related a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--cwf-line);
+  border-radius: 999px;
+  color: var(--cwf-ink-strong);
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    border-color 150ms,
+    background-color 150ms;
+}
+.demo-category-links .archive-related a:hover {
+  border-color: var(--cwf-ink-strong);
+  background: var(--cwf-tile);
 }
 .pdp-guides {
   padding-block: 40px;
@@ -6021,7 +6057,7 @@ button.pcard-img-dot.is-active {
 }
 @media (max-width: 780px) {
   .demo-category-links {
-    padding: 0 20px 32px;
+    padding: 8px 20px 32px;
   }
 }
 .demo-popular-note {
