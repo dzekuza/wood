@@ -17,6 +17,7 @@ import {buildTopBarContent, TOP_BAR_QUERY} from '~/lib/topBar';
 import {EXCLUDE_HIDDEN_PRODUCTS_QUERY} from '~/lib/upsells';
 import appStyles from '~/styles/app.css?url';
 import {GoogleAnalytics} from './components/GoogleAnalytics';
+import {MetaPixel} from '~/components/MetaPixel';
 import {PageLayout} from './components/PageLayout';
 
 export type RootLoader = typeof loader;
@@ -100,6 +101,7 @@ export async function loader(args: Route.LoaderArgs) {
     ...criticalData,
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
     gaMeasurementId: env.PUBLIC_GA_MEASUREMENT_ID,
+    metaPixelId: env.PUBLIC_META_PIXEL_ID,
     shop: getShopAnalytics({
       storefront,
       publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
@@ -237,6 +239,7 @@ export default function App() {
       {data.gaMeasurementId && (
         <GoogleAnalytics measurementId={data.gaMeasurementId} />
       )}
+      {data.metaPixelId && <MetaPixel pixelId={data.metaPixelId} />}
       <PageLayout {...data}>
         <Outlet />
       </PageLayout>

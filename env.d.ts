@@ -21,5 +21,6 @@ declare global {
     /** GA4 measurement ID (`G-…`). Public — it ships to the browser. Unset
      *  means GA4 is not loaded. Only fires after analytics consent. */
     PUBLIC_GA_MEASUREMENT_ID?: string;
+    PUBLIC_META_PIXEL_ID?: string;
   }
 }

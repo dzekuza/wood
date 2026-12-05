@@ -25,6 +25,7 @@ export default async function handleRequest(
       "'wasm-unsafe-eval'", // Required for @google/model-viewer 3D renderer (WebAssembly)
       'https://cdn.shopify.com',
       'https://www.googletagmanager.com', // GA4 (gtag.js), loaded after consent
+      'https://connect.facebook.net', // Meta pixel, loaded after consent
     ],
     connectSrc: [
       "'self'",
@@ -35,6 +36,8 @@ export default async function handleRequest(
       'https://*.doubleclick.net',
       'https://www.google.com',
       'https://www.google.lt', 'https://www.google.co.uk',
+      'https://connect.facebook.net',
+      'https://www.facebook.com',
     ],
     workerSrc: [
       "'self'",
@@ -42,7 +45,7 @@ export default async function handleRequest(
     ],
     styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.shopify.com', 'https://fonts.googleapis.com', 'http://localhost:*'],
     fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdn.shopify.com'],
-    imgSrc: ["'self'", 'data:', 'https://cdn.shopify.com', 'https://shopify.com', 'http://localhost:*', 'https://*.google-analytics.com', 'https://www.googletagmanager.com', 'https://*.doubleclick.net', 'https://www.google.com', 'https://www.google.lt', 'https://www.google.co.uk'],
+    imgSrc: ["'self'", 'data:', 'https://cdn.shopify.com', 'https://shopify.com', 'http://localhost:*', 'https://*.google-analytics.com', 'https://www.googletagmanager.com', 'https://*.doubleclick.net', 'https://www.google.com', 'https://www.google.lt', 'https://www.google.co.uk', 'https://www.facebook.com'],
   });
 
   const body = await renderToReadableStream(

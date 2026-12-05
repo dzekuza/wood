@@ -1,5 +1,6 @@
 import {useEffect, useRef} from 'react';
 import {AnalyticsEvent, useAnalytics} from '@shopify/hydrogen';
+import {whenIdleAfterLoad} from '~/lib/when-idle';
 
 type GtagArgs = [string, ...unknown[]];
 
@@ -12,27 +13,6 @@ declare global {
 
 const GTAG_SRC = 'https://www.googletagmanager.com/gtag/js';
 const CONSENT_EVENT = 'visitorConsentCollected';
-
-/** Runs `callback` once the window `load` event has fired and the browser is
- *  idle (or after a 2s ceiling where `requestIdleCallback` is missing). */
-function whenIdleAfterLoad(callback: () => void) {
-  const schedule = () => {
-    // Safari has no requestIdleCallback; the DOM typings say it always does.
-    const idle = window.requestIdleCallback as
-      | typeof window.requestIdleCallback
-      | undefined;
-    if (idle) {
-      idle.call(window, callback, {timeout: 4000});
-    } else {
-      window.setTimeout(callback, 2000);
-    }
-  };
-  if (document.readyState === 'complete') {
-    schedule();
-  } else {
-    window.addEventListener('load', schedule, {once: true});
-  }
-}
 
 /**
  * GA4, loaded only once the visitor has accepted analytics in Shopify's
