@@ -10,6 +10,20 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ---
 
+## ADR-0029 — Own Meta pixel on the storefront; checkout stays with Shopify's app pixel (2026-12-05)
+
+**Context.** The client asked for Shopify customer events (Facebook & Instagram
+pixel) to fire on the Hydrogen pages. Shopify's app pixels run only on
+Shopify-hosted surfaces; here that is checkout (pixel `581214377642215`).
+
+**Decision.** `MetaPixel` subscribes to Hydrogen analytics events and uses the
+same pixel ID and content shape (numeric product ID, `product_group`) as the
+app. It loads only after marketing + sale-of-data consent. It does not send
+`InitiateCheckout` or `Purchase`, so checkout events are not duplicated.
+
+**Consequences.** Storefront events are browser-only: no Conversions API copy,
+so ad blockers hide them. Disabled until `PUBLIC_META_PIXEL_ID` is set.
+
 ## ADR-0028 — Site top bar reads a new Storefront-public `announcement_bar` metaobject, not the Admin-only `page_content` pattern (2026-12-04)
 
 **Context.** The client asked for a thin, admin-controllable (on/off, text,

@@ -1,6 +1,6 @@
 ---
 tags: [architecture]
-updated: 2026-11-18
+updated: 2026-12-05
 ---
 
 # System Overview
@@ -14,13 +14,13 @@ Headless Shopify storefront for **Craft Wood Furniture** (UK, `craftwoodfurnitur
 
 ## Mental model
 
-`server.ts` creates a Hydrogen context (Storefront client, cart, cookie session, buyer country) and hands the request to React Router. Each file in `app/routes/` owns its GraphQL query, loader, `meta` and view. There is no database of our own: Shopify is the store, and merchant-editable copy lives in a `page_content` metaobject edited through an admin-only toolbar. Everything else (category copy, company facts, reviews) is TypeScript in `app/lib/` and `app/data/`. Module list: [[codebase-map]].
+`server.ts` creates a Hydrogen context (Storefront client, cart, cookie session, buyer country) and hands the request to React Router. Each file in `app/routes/` owns its GraphQL query, loader, `meta` and view. There is no database of our own: Shopify is the store, and merchant-editable copy lives in a `page_content` metaobject edited through an admin-only toolbar. The top promo strip is a separate `announcement_bar` metaobject edited in Shopify Admin and read through the Storefront API. Everything else (category copy, company facts, reviews) is TypeScript in `app/lib/` and `app/data/`. Module list: [[codebase-map]].
 
 ## Request lifecycle
 
 1. `server.ts` `fetch` → `createHydrogenRouterContext` (needs `SESSION_SECRET`; country from session, default GB).
 2. `createRequestHandler` → React Router matches `app/routes/*` (`flatRoutes()` + `hydrogenRoutes`).
-3. Loader queries the Storefront API (`context.storefront`), or the Admin API for page content; the root loader adds header, footer, GA id.
+3. Loader queries the Storefront API (`context.storefront`), or the Admin API for page content; the root loader adds header, footer, top bar, GA id.
 4. `entry.server.tsx` renders to a stream with a CSP nonce; `entry.client.tsx` hydrates.
 5. Session cookie committed if pending; a 404 goes through `storefrontRedirect` first.
    Server/Client split: loaders and `*.server.ts` run on the server only; hooks (`useFavourites`, `useUnitSystem`) and interactive components run in the browser. See [[data-flow]].

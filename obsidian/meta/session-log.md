@@ -1,6 +1,6 @@
 ---
 tags: [meta, session-log]
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Session log
@@ -9,6 +9,17 @@ Append-only record of **what each working session changed and where it left the
 project**. Newest first. Keep entries short (3–6 lines). Notable user-facing or
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
+
+## 2026-12-05 — Meta pixel on the Hydrogen storefront
+
+- **Changed:** `MetaPixel.tsx`, `lib/when-idle.ts`, `root.tsx`, CSP, env types and example; vault notes.
+- **Status:** typecheck, build, isolated logic test pass. Real-browser check not done (CLI login prompt). Committed and pushed on `feat/meta-pixel`.
+- **Next:** set `PUBLIC_META_PIXEL_ID` in Oxygen, deploy, verify in Events Manager.
+
+## 2026-12-05 — Architecture docs incremental sync
+
+- **Changed:** vault only; architecture notes synced to `c546436`. The top bar commit is on `origin/main`, so the "not committed" wording in the 2026-12-04 entry is outdated.
+- **Next:** decide whether the setup script re-run resetting the bar to disabled matters.
 
 ## 2026-12-04 — Site top bar (admin on/off/text/link) above the header
 

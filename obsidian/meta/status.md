@@ -1,6 +1,6 @@
 ---
 tags: [meta, status]
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Current status — wood
@@ -10,19 +10,20 @@ updated: 2026-12-04
 > it (don't append) whenever the state changes. History belongs in [[session-log]]
 > and [[changelog]], not here.
 
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-05
 
 > [!todo] Pending right now
 >
+> - **Meta pixel on storefront (2026-12-05)**: on branch `feat/meta-pixel`, not merged into `main` (so not in production). Needs `PUBLIC_META_PIXEL_ID=581214377642215` in Oxygen env vars and local `.env`, commit/deploy, then a check in Meta Events Manager → Test events. Google Ads tag `AW-18507512464` is also checkout-only (not actioned).
 > - **Blog cover images (new 2026-11-28)**: generated 4 new cover images for blog posts that had none (alcove floating shelves, floating shelves on plasterboard/stud walls, solid oak vs oak veneer mantel beams, mantel beam clearance above a log burner) — saved to `_docs/blog-cover-images/`. **Blocked**: cannot upload to Shopify's CDN or update the live blog articles / SEO dashboard `coverImageUrl` because `SHOPIFY_ADMIN_TOKEN` only has `write_products`/metaobject scopes. Asked the client (via chat, not WhatsApp) to add `read_content`/`write_content`/`read_files`/`write_files` to the custom app in Shopify Admin → Develop apps → Configuration. Waiting on confirmation before proceeding.
 > - Also note: the other 7 published posts share only 3 recycled cover images across different topics (not actioned this session — scope was limited to the 4 missing ones).
 > - `main` pushed to `origin/main` at `b6a190f` (2026-12-04): `99ee657` (robots.txt `/__manifest` fix + install-scripts allow) and `b6a190f` (vault/docs sync). Working tree still has pre-existing uncommitted changes from earlier sessions (mobile LCP fix, swatch swap fix) — see "Done recently" below.
 > - **Resolved 2026-11-26**: helper-product publication issue closed. `coat-racks` / `aaa-types-of-corbels` republished to sales channels so their colour/corbel-type pickers show again on other PDPs; the two helper product pages themselves stay hidden (404, out of search, out of the Google feed).
-> - Architecture docs synced to `b6a190f` on `main` (2026-12-04); the former `seo/dec-2026-index-links` commits are now on `main` and documented. [[decisions-from-chat]] not refreshed since chat reading was skipped.
+> - Architecture docs synced to `c546436` on `main` (2026-12-05), which is also `origin/main` per the local ref. [[decisions-from-chat]] not refreshed since chat reading was skipped.
 > - SEO: backlink target list in progress (`obsidian/seo/backlink-targets.md`); next rank check 2026-11-30. Rank-tracker additions (3 shelf keywords) awaiting approval.
 > - Merchant Center disapproval case: client/ads team still only getting an automated support reply, no case-ID-specific response yet (ads/support process issue, not code — see Craftwood ADS group).
 > - **GSC indexing fixes (2026-12-04)**: added `Disallow: /__manifest` to `app/routes/[robots.txt].tsx`; the `/articles/:handle` → `/blogs/news/:handle` 301 redirect proposed in `SEO-INDEX-FIXES.md` already existed (`app/routes/articles.$handle.tsx`). Fixed the local environment (npm install-scripts gate blocking `workerd`'s postinstall) so typecheck/dev preview worked; both verified live. Committed in `99ee657`, pushed. In Search Console: resubmitted `sitemap.xml` (was already "Success", 35 pages), clicked "Validate fix" on the `/articles/...` 404 row ("Validation started" — can take days to weeks), and requested indexing for `/blogs/news/oak-floating-shelves-thickness-depth-length` (added to priority crawl queue; reported "URL is unknown to Google"/"No referring sitemaps detected", expected to clear once Google reprocesses the sitemap). Checked the internal-linking item: already done and live (commit `eaaca16`, pre-dates this report) — `app/lib/internalLinks.ts`/`collectionContent.ts` link the post from the `solid-oak-shelves` collection, both shelf PDPs, and 5 other blog articles. No code change was needed. Still open: confirm the 6 robots-blocked URLs, sample canonical/redirect groups.
-> - **New: site top bar (2026-12-04)**: built `SiteTopBar`, an admin on/off/text/link promo strip above `<Header>`, backed by a new `announcement_bar` Storefront-public metaobject (same read mechanism as `home_page`, no draft step). `npm run typecheck` clean; verified end-to-end with a direct Storefront API round trip, not a logged-in dev-server preview (this machine's `shopify` CLI partner session had expired — re-auth is the client's own account action, not done unprompted). Default seeded **disabled**. **Not committed** — see "Blockers" below. Docs: [[announcement-bar]], [[decisions-log]] ADR-0028.
+> - **New: site top bar (2026-12-04)**: built `SiteTopBar`, an admin on/off/text/link promo strip above `<Header>`, backed by a new `announcement_bar` Storefront-public metaobject (same read mechanism as `home_page`, no draft step). `npm run typecheck` clean; verified end-to-end with a direct Storefront API round trip, not a logged-in dev-server preview (this machine's `shopify` CLI partner session had expired — re-auth is the client's own account action, not done unprompted). Default seeded **disabled**. Committed as `c546436` (on `origin/main` per the local ref). Docs: [[announcement-bar]], [[decisions-log]] ADR-0028.
 
 ## Current focus
 

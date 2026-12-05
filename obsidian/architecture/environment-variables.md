@@ -21,6 +21,7 @@ updated: 2026-11-18
 | `SHOPIFY_ADMIN_TOKEN` | server | for the edit toolbar | Admin API access token (`shpat_…`). Bypasses every Storefront visibility rule — server-only, never import `*.server.ts` from a component. Also used by `scripts/*.mjs` |
 | `SHOPIFY_ADMIN_SHOP_DOMAIN` | server | no | The real `*.myshopify.com` handle. Only needed if `PUBLIC_STORE_DOMAIN` is a custom/alias domain, which the Admin API does not answer on; otherwise it falls back to `PUBLIC_STORE_DOMAIN` |
 | `PUBLIC_GA_MEASUREMENT_ID` | public | no | GA4 measurement ID (`G-…`). Public — it ships to the browser. Empty/unset = GA4 is not loaded. Read in `root.tsx`'s loader and passed to `GoogleAnalytics`. `.env.example` lists every variable |
+| `PUBLIC_META_PIXEL_ID` | public | no | Meta pixel ID. Empty/unset = no storefront pixel. Read in `root.tsx`'s loader and passed to `MetaPixel` |
 | `ADMIN_ALLOWLIST_EMAILS` | server | for the edit toolbar | Comma-separated Customer Account emails allowed to use the [[../frontend/edit-toolbar|edit toolbar]]. Empty or unset = nobody is an admin |
 | `SESSION_SECRET` | server | yes | Signs the cookie session. `createHydrogenRouterContext` throws if missing (`app/lib/context.ts`) |
 | `PUBLIC_STORE_DOMAIN` | server (read by Hydrogen and loaders) | yes | Shopify store domain; Admin fallback domain |

@@ -1,12 +1,12 @@
 ---
 tags: [architecture, codebase-map]
-updated: 2026-12-04
-synced_commit: b6a190f
+updated: 2026-12-05
+synced_commit: c546436
 ---
 
 # Codebase map
 
-Catalog of the **modules** in `wood` (CraftWoodFurniture, Shopify Hydrogen storefront). Built by reading code at `b6a190f` (incremental update from `618f491`, 2026-12-04). Facts are from code; judgement columns (depth) follow the method in [[deepening-candidates]]. Env var names: [[environment-variables]]. External services: [[integrations]].
+Catalog of the **modules** in `wood` (CraftWoodFurniture, Shopify Hydrogen storefront). Built by reading code at `c546436` (incremental update from `b6a190f`, 2026-12-05). Facts are from code; judgement columns (depth) follow the method in [[deepening-candidates]]. Env var names: [[environment-variables]]. External services: [[integrations]].
 
 ```mermaid
 graph TD
@@ -116,24 +116,28 @@ Depends on: page-content-cms, seo, localization (modules in this file); external
 
 ### root-layout — `app/root.tsx`, `app/components/`
 
-Purpose: root loader (header/footer queries, GA id, admin flag), layout chrome.
-Interface: `shouldRevalidate` limits root reloads; GA only loads if `PUBLIC_GA_MEASUREMENT_ID` set.
+Purpose: root loader (header/footer and top bar queries, GA id, admin flag), layout chrome.
+Interface: `shouldRevalidate` limits root reloads; GA only loads if `PUBLIC_GA_MEASUREMENT_ID` set. `PageLayout` requires a `topBar: TopBarContent` prop; a failed top bar query is logged and renders no bar.
 
 <!-- auto:start module=root-layout -->
 
 | Function / export                                     | File:line                           | Signature (one line)       | Does                                                                                                                       | Called from                                                                                      |
 | ----------------------------------------------------- | ----------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `loader`                                              | `app/root.tsx:83`                   | `loader(args)`             | header/footer, env flags                                                                                                   | router                                                                                           |
-| `shouldRevalidate`                                    | `app/root.tsx:32`                   | `ShouldRevalidateFunction` | skip needless root reloads                                                                                                 | router                                                                                           |
-| `links`                                               | `app/root.tsx:61`                   | `()`                       | preloads self-hosted fonts (`FONT_PRELOADS`, `root.tsx:23`), CSS (`reset.css` is `@import`ed by `app.css` since `954dce1`) | router                                                                                           |
-| `App`                                                 | `app/root.tsx:210`                  | default                    | `<Analytics>`, `PageLayout`                                                                                                | router                                                                                           |
-| `PageLayout`                                          | `components/PageLayout.tsx`         | component                  | Header, Footer, Aside                                                                                                      | `root.tsx`                                                                                       |
+| `loader`                                              | `app/root.tsx:89`                   | `loader(args)`             | header/footer, top bar, env flags                                                                                                   | router                                                                                           |
+| `shouldRevalidate`                                    | `app/root.tsx:33`                   | `ShouldRevalidateFunction` | skip needless root reloads                                                                                                 | router                                                                                           |
+| `links`                                               | `app/root.tsx:62`                   | `()`                       | preloads self-hosted fonts (`FONT_PRELOADS`, `root.tsx:24`), CSS (`reset.css` is `@import`ed by `app.css` since `954dce1`) | router                                                                                           |
+| `App`                                                 | `app/root.tsx:224`                  | default                    | `<Analytics>`, `PageLayout`                                                                                                | router                                                                                           |
+| `PageLayout`                                          | `components/PageLayout.tsx:34`      | component                  | `SiteTopBar`, Header, Footer, Aside                                                                                                      | `root.tsx`                                                                                       |
 | `GoogleAnalytics`                                     | `components/GoogleAnalytics.tsx:44` | component                  | GA4; gtag.js loaded after window `load` + idle, only with analytics consent                                                | `root.tsx`                                                                                       |
 | `editorialCache`                                      | `lib/cache.ts:18`                   | `(storefront)`             | `CacheCustom` public, 60s fresh, 1h stale-while-revalidate for editorial queries                                           | `_index`, blogs routes, `collections._index`, `collections.all`, `collections.$handle` (sidebar) |
 | `catalogCache`                                        | `lib/cache.ts:32`                   | `(storefront)`             | `CacheCustom` public, 30s fresh, 30min stale-while-revalidate for catalog queries (new in `e387cd5`)                       | `products.$handle`, `collections.$handle`, `collections.all`                                     |
 | `HEADER_QUERY`, `FOOTER_QUERY`, `CART_QUERY_FRAGMENT` | `lib/fragments.ts:204,263,2`        | string consts              | shared GraphQL                                                                                                             | `root.tsx`, `context.ts`                                                                         |
 | `formatArticleDate` | `lib/formatDate.ts:11` | `(isoDate: string): string` | en-GB long date fixed to `Europe/London`, so server and browser print the same day (hydration invariant, `d2f9222`) | `ArticleCard`, `blogs.$blogHandle.$articleHandle` |
 | `ArticleCard`, `ArticleCardData` | `components/ArticleCard.tsx:23,5` | component / type | blog post card with formatted publish date | `blogs._index`, `blogs.$blogHandle._index`, `blogs.$blogHandle.$articleHandle` |
+| `SiteTopBar` | `components/SiteTopBar.tsx:9` | `({content}: {content: TopBarContent})` | promo strip above `<Header>`, optionally a link; renders nothing when disabled | `PageLayout` |
+| `buildTopBarContent` | `lib/topBar.ts:31` | `(data: TopBarQuery \| undefined): TopBarContent` | parses the metaobject; disabled if no data, switch off or message empty | `root.tsx` loader |
+| `TOP_BAR_QUERY` | `lib/topBar.ts:50` | string const | Storefront query for metaobject `announcement_bar` / `main` (cached `CacheShort`) | `root.tsx` loader |
+| `TopBarContent`, `TOP_BAR_DEFAULTS` | `lib/topBar.ts:13,19` | type / const | `{enabled, message, link}`; default disabled | `PageLayout`, `SiteTopBar` (type); `buildTopBarContent` (defaults) |
 
 <!-- auto:end -->
 
@@ -300,7 +304,7 @@ Purpose: separate Worker, cron `* * * * *`, downloads a Google Sheet as CSV and 
 
 ### scripts — `scripts/*.mjs`
 
-One-off catalogue tooling (Etsy import, Shopify CSV, metafield and metaobject setup, price/inventory fixes, publish to channel). Not part of the runtime. TODO: unknown which are still current.
+One-off catalogue tooling (Etsy import, Shopify CSV, metafield and metaobject setup, price/inventory fixes, publish to channel). Not part of the runtime. `setup-announcement-bar-metaobject.mjs` creates the `announcement_bar` definition (Storefront `PUBLIC_READ`) and upserts entry `main` as disabled with an empty message; it needs `SHOPIFY_ADMIN_TOKEN`. Note: the upsert runs on every execution, so a re-run switches a live bar off. TODO: unknown which are still current.
 
 ## npm scripts
 

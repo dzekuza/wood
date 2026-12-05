@@ -1,7 +1,22 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-04
+updated: 2026-12-05
 ---
+
+## 2026-12-05 — Meta (Facebook & Instagram) pixel on the Hydrogen storefront
+
+Shopify's Facebook & Instagram app pixel only ran on checkout. New
+`MetaPixel` component sends `PageView`, `ViewContent`, `Search` and `AddToCart`
+after marketing consent; CSP allows the Meta hosts; shared `whenIdleAfterLoad`
+moved to `lib/when-idle.ts`. New env var `PUBLIC_META_PIXEL_ID` (not yet set in
+Oxygen). Typecheck, build and an isolated logic test pass; not verified in a
+real browser (local dev/preview asked for a Shopify CLI login). Committed on
+branch `feat/meta-pixel`, not merged into `main`.
+See [[decisions-log]] ADR-0029.
+
+## 2026-12-05 — Architecture docs incremental sync (`c546436`)
+
+`codebase-map.md` synced `b6a190f` → `c546436`: site top bar rows, `root.tsx` line numbers, setup script; small updates to `integrations`, `system-overview`; new deepening candidate 10 (`app.css`). No chat reading.
 
 ## 2026-12-04 — Site top bar (admin on/off/text/link) above the header
 
