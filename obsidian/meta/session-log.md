@@ -10,6 +10,24 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-05 — Homepage category links UI
+
+- **Changed:** `app.css` (`.demo-category-links`), vault notes.
+- **Status:** build passes; pushed to `main` with the cookie preferences link.
+- **Next:** check the banner from a UK IP.
+
+## 2026-12-05 — Cookie banner check and footer link
+
+- **Changed:** `CookiePreferencesButton.tsx`, `Footer.tsx`, `app.css`, vault notes.
+- **Status:** banner is `GB`-only by Shopify setting; footer link pushed to `main`.
+- **Next:** check the banner from a UK IP.
+
+## 2026-12-05 — Architecture docs sync (`0e86d7b`)
+
+- **Changed:** `architecture/codebase-map`, `integrations`, `deepening-candidates` (CSP `frame-src`).
+- **Status:** docs only, edits not committed.
+- **Next:** refresh `decisions-from-chat` on a run that reads chats.
+
 ## 2026-12-05 — Meta pixel live check
 
 - **Changed:** `entry.server.tsx` (`frame-src`), vault notes.

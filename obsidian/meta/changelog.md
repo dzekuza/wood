@@ -3,6 +3,23 @@ tags: [meta, changelog]
 updated: 2026-12-05
 ---
 
+## 2026-12-05 — Homepage category links restyled
+
+`.demo-category-links` was a left-aligned block on the beige page surface with
+no top space. Now white edge to edge, centred, links as pill chips (`app.css`).
+Links unchanged. Previewed by injecting the CSS into the live page. Committed
+to `main` and pushed.
+
+## 2026-12-05 — "Cookie preferences" link in the footer
+
+New `CookiePreferencesButton` reopens Shopify's consent preferences. Checked
+live: the banner is enabled but shown to `GB` visitors only. Typecheck and build
+pass. Committed to `main` and pushed.
+
+## 2026-12-05 — Architecture docs incremental sync (`0e86d7b`)
+
+`codebase-map.md` synced `0235b25` → `0e86d7b` (`main`): CSP `frame-src` noted in `codebase-map`, `integrations` and deepening candidate 11. No chat reading.
+
 ## 2026-12-05 — Architecture docs incremental sync (`0235b25`)
 
 `codebase-map.md` synced `c546436` → `0235b25` (branch `feat/meta-pixel`): `MetaPixel` and `whenIdleAfterLoad` rows, line numbers; `data-flow` analytics section; new deepening candidate 11. No chat reading.
