@@ -39,6 +39,14 @@ export default async function handleRequest(
       'https://connect.facebook.net',
       'https://www.facebook.com',
     ],
+    // Meta pixel posts long events through a hidden iframe form. Setting
+    // frame-src replaces the default-src fallback, so repeat its sources.
+    frameSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      'https://www.facebook.com',
+    ],
     workerSrc: [
       "'self'",
       'blob:', // Required for @google/model-viewer web workers

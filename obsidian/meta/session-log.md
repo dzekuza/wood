@@ -10,6 +10,12 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-05 — Meta pixel live check
+
+- **Changed:** `entry.server.tsx` (`frame-src`), vault notes.
+- **Status:** pixel live in production; frame fix pushed to `main`.
+- **Next:** verify the four events in Events Manager.
+
 ## 2026-12-05 — Architecture docs sync to `0235b25`
 
 - **Changed:** vault only; `codebase-map`, `data-flow`, `system-overview`, `environment-variables`, `deepening-candidates`, changelog, status.

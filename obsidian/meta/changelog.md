@@ -7,6 +7,12 @@ updated: 2026-12-05
 
 `codebase-map.md` synced `c546436` → `0235b25` (branch `feat/meta-pixel`): `MetaPixel` and `whenIdleAfterLoad` rows, line numbers; `data-flow` analytics section; new deepening candidate 11. No chat reading.
 
+## 2026-12-05 — CSP `frame-src` for the Meta pixel
+
+Live check after deploy: pixel loads and `PageView` is sent, but Meta's iframe
+form fallback was blocked. Added `frameSrc` in `entry.server.tsx`. Typecheck
+clean. Committed to `main` and pushed.
+
 ## 2026-12-05 — Meta (Facebook & Instagram) pixel on the Hydrogen storefront
 
 Shopify's Facebook & Instagram app pixel only ran on checkout. New
