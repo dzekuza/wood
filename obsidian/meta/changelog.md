@@ -3,6 +3,10 @@ tags: [meta, changelog]
 updated: 2026-12-05
 ---
 
+## 2026-12-05 — Architecture docs incremental sync (`0235b25`)
+
+`codebase-map.md` synced `c546436` → `0235b25` (branch `feat/meta-pixel`): `MetaPixel` and `whenIdleAfterLoad` rows, line numbers; `data-flow` analytics section; new deepening candidate 11. No chat reading.
+
 ## 2026-12-05 — Meta (Facebook & Instagram) pixel on the Hydrogen storefront
 
 Shopify's Facebook & Instagram app pixel only ran on checkout. New
@@ -10,8 +14,8 @@ Shopify's Facebook & Instagram app pixel only ran on checkout. New
 after marketing consent; CSP allows the Meta hosts; shared `whenIdleAfterLoad`
 moved to `lib/when-idle.ts`. New env var `PUBLIC_META_PIXEL_ID` (not yet set in
 Oxygen). Typecheck, build and an isolated logic test pass; not verified in a
-real browser (local dev/preview asked for a Shopify CLI login). Committed on
-branch `feat/meta-pixel`, not merged into `main`.
+real browser (local dev/preview asked for a Shopify CLI login). Merged into
+`main` on 2026-12-05.
 See [[decisions-log]] ADR-0029.
 
 ## 2026-12-05 — Architecture docs incremental sync (`c546436`)

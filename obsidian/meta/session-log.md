@@ -10,10 +10,16 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-05 — Architecture docs sync to `0235b25`
+
+- **Changed:** vault only; `codebase-map`, `data-flow`, `system-overview`, `environment-variables`, `deepening-candidates`, changelog, status.
+- **Status:** synced to `feat/meta-pixel`; chat and CRM reading skipped; nothing tested.
+- **Next:** unchanged, see the Meta pixel entry below.
+
 ## 2026-12-05 — Meta pixel on the Hydrogen storefront
 
 - **Changed:** `MetaPixel.tsx`, `lib/when-idle.ts`, `root.tsx`, CSP, env types and example; vault notes.
-- **Status:** typecheck, build, isolated logic test pass. Real-browser check not done (CLI login prompt). Committed and pushed on `feat/meta-pixel`.
+- **Status:** typecheck, build, isolated logic test pass. Real-browser check not done (CLI login prompt). Merged into `main`.
 - **Next:** set `PUBLIC_META_PIXEL_ID` in Oxygen, deploy, verify in Events Manager.
 
 ## 2026-12-05 — Architecture docs incremental sync
