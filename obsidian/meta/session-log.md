@@ -1,6 +1,6 @@
 ---
 tags: [meta, session-log]
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # Session log
@@ -9,6 +9,24 @@ Append-only record of **what each working session changed and where it left the
 project**. Newest first. Keep entries short (3–6 lines). Notable user-facing or
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
+
+## 2026-12-10 — "Oops / 499" Google result
+
+- **Changed:** `app/lib/retry.ts`, collection and product loaders, `entry.server.tsx` (500 → 503).
+- **Status:** typecheck, lint and forced-failure check pass; committed and pushed to `main`.
+- **Next:** confirm the deploy, then request reindexing of the URL in Search Console.
+
+## 2026-12-05 — Live check of cookie link and category links
+
+- **Changed:** vault notes only.
+- **Status:** both verified on production; vault edits not committed.
+- **Next:** check Meta Test events and the banner from a UK IP.
+
+## 2026-12-05 — Architecture docs sync (`fd042e7`)
+
+- **Changed:** `architecture/codebase-map`, `data-flow`, `integrations`, `deepening-candidates`, `meta` notes.
+- **Status:** docs only, edits not committed.
+- **Next:** refresh `decisions-from-chat` on a run that reads chats.
 
 ## 2026-12-05 — Homepage category links UI
 

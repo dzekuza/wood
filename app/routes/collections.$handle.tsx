@@ -22,6 +22,7 @@ import type {ProductItemFragment} from 'storefrontapi.generated';
 import type {SortValue} from '~/components/SortDropdown';
 import {catalogCache, editorialCache} from '~/lib/cache';
 import {filterInternalHelpers} from '~/lib/upsells';
+import {retryOnce} from '~/lib/retry';
 
 export const meta: Route.MetaFunction = ({data, params}) => {
   const collection = data?.collection;
@@ -116,11 +117,17 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   const filters = parseFiltersFromSearchParams(url.searchParams);
 
   const [{collection}, {collections}] = await Promise.all([
-    storefront.query(COLLECTION_QUERY, {
-      variables: {handle, ...paginationVariables, sortKey, reverse, filters},
-      cache: catalogCache(storefront),
-    }),
-    storefront.query(SIDEBAR_CATEGORIES_QUERY, {cache: editorialCache(storefront)}),
+    retryOnce(() =>
+      storefront.query(COLLECTION_QUERY, {
+        variables: {handle, ...paginationVariables, sortKey, reverse, filters},
+        cache: catalogCache(storefront),
+      }),
+    ),
+    retryOnce(() =>
+      storefront.query(SIDEBAR_CATEGORIES_QUERY, {
+        cache: editorialCache(storefront),
+      }),
+    ),
   ]);
 
   if (!collection) {

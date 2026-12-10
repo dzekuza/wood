@@ -94,6 +94,13 @@ export default async function handleRequest(
     responseHeaders.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
+  // A failed render is temporary: 503 asks crawlers to come back instead of
+  // indexing the error screen or dropping the page.
+  if (responseStatusCode === 500) {
+    responseStatusCode = 503;
+    responseHeaders.set('Retry-After', '120');
+  }
+
   return new Response(body, {
     headers: responseHeaders,
     status: responseStatusCode,

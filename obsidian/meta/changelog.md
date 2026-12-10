@@ -1,7 +1,18 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-05
+updated: 2026-12-10
 ---
+
+## 2026-12-10 — Error page no longer served to crawlers as 500
+
+Google listed the mantel-beams collection as "Oops — 499 Client Closed Request"
+(one failed Storefront query). New `retryOnce` (`app/lib/retry.ts`) around the
+collection and product queries; failed renders now return 503 with
+`Retry-After`. Committed to `main` and pushed.
+
+## 2026-12-05 — Architecture docs incremental sync (`fd042e7`)
+
+`codebase-map.md` synced `0e86d7b` → `fd042e7`: `CookiePreferencesButton` in `codebase-map`, `data-flow` and `integrations`; `app.css` figures in deepening candidate 10. No chat reading.
 
 ## 2026-12-05 — Homepage category links restyled
 

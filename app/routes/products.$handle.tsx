@@ -20,6 +20,7 @@ import {getDescriptionSummary} from '~/lib/description';
 import {seoMeta, toMetaDescription, toPageTitle} from '~/lib/seo';
 import {breadcrumbJsonLd, productJsonLd} from '~/lib/structuredData';
 import {catalogCache} from '~/lib/cache';
+import {retryOnce} from '~/lib/retry';
 import {collectionLinkForHandles} from '~/lib/internalLinks';
 import {ProductItem} from '~/components/ProductItem';
 import {Breadcrumbs} from '~/components/Breadcrumbs';
@@ -142,10 +143,12 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   // parameters, in cm or inches), otherwise on the cheapest available one, so
   // the "From" price, the order button and the JSON-LD price always agree.
   const [{product: variantProduct}, pageContent] = await Promise.all([
-    storefront.query(PRODUCT_VARIANTS_QUERY, {
-      variables: {handle},
-      cache: catalogCache(storefront),
-    }),
+    retryOnce(() =>
+      storefront.query(PRODUCT_VARIANTS_QUERY, {
+        variables: {handle},
+        cache: catalogCache(storefront),
+      }),
+    ),
     loadPageContentState(context, request, PRODUCT_SLUG),
   ]);
 
@@ -157,10 +160,12 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
       })
     : getSelectedProductOptions(request);
 
-  const {product} = await storefront.query(PRODUCT_QUERY, {
-    variables: {handle, selectedOptions},
-    cache: catalogCache(storefront),
-  });
+  const {product} = await retryOnce(() =>
+    storefront.query(PRODUCT_QUERY, {
+      variables: {handle, selectedOptions},
+      cache: catalogCache(storefront),
+    }),
+  );
 
   if (!product?.id) {
     throw new Response(null, {status: 404});
