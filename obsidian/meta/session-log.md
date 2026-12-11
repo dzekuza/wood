@@ -10,6 +10,12 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-10 — Architecture docs sync (automated)
+
+- **Changed:** `codebase-map`, `data-flow`, `deepening-candidates` synced to `423d979`; no chat reading, no code edits.
+- **Status:** doc edits are uncommitted.
+- **Next:** unchanged from the entry below.
+
 ## 2026-12-10 — "Oops / 499" Google result
 
 - **Changed:** `app/lib/retry.ts`, collection and product loaders, `entry.server.tsx` (500 → 503).

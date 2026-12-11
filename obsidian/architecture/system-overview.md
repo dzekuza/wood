@@ -20,7 +20,7 @@ Headless Shopify storefront for **Craft Wood Furniture** (UK, `craftwoodfurnitur
 
 1. `server.ts` `fetch` → `createHydrogenRouterContext` (needs `SESSION_SECRET`; country from session, default GB).
 2. `createRequestHandler` → React Router matches `app/routes/*` (`flatRoutes()` + `hydrogenRoutes`).
-3. Loader queries the Storefront API (`context.storefront`), or the Admin API for page content; the root loader adds header, footer, top bar, GA id.
+3. Loader queries the Storefront API (`context.storefront`), or the Admin API for page content; the root loader adds header, footer, top bar, GA and Meta pixel ids.
 4. `entry.server.tsx` renders to a stream with a CSP nonce; `entry.client.tsx` hydrates.
 5. Session cookie committed if pending; a 404 goes through `storefrontRedirect` first.
    Server/Client split: loaders and `*.server.ts` run on the server only; hooks (`useFavourites`, `useUnitSystem`) and interactive components run in the browser. See [[data-flow]].

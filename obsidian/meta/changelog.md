@@ -3,6 +3,10 @@ tags: [meta, changelog]
 updated: 2026-12-10
 ---
 
+## 2026-12-10 — Architecture docs incremental sync (`423d979`)
+
+`codebase-map.md` synced `fd042e7` → `423d979`: `retryOnce` and the 503 response in `codebase-map` and `data-flow`; new deepening candidate 12. No chat reading.
+
 ## 2026-12-10 — Error page no longer served to crawlers as 500
 
 Google listed the mantel-beams collection as "Oops — 499 Client Closed Request"
