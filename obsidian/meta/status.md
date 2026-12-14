@@ -1,6 +1,6 @@
 ---
 tags: [meta, status]
-updated: 2026-12-05
+updated: 2026-12-15
 ---
 
 # Current status — wood
@@ -10,10 +10,11 @@ updated: 2026-12-05
 > it (don't append) whenever the state changes. History belongs in [[session-log]]
 > and [[changelog]], not here.
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-15
 
 > [!todo] Pending right now
 >
+> - **Merchant Center Misrepresentation audit (2026-12-15)**: still account-level, manual check, last review requested 30 Oct (failed); 109 items left, all "Not approved". Policies, business info, return policy (30 days) and footer details all agree. Three live problems found: (1) **feed price ≠ landing page** for any variant past the first 250 of a product (1,698 of the 2,730 variants on Google & YouTube): `?variant=<id>` fell back to the cheapest variant, e.g. feed £99.00 → page £59.00, feed £212.32 → page £91.65. Fixed in the working tree on `wip/2026-12-12` (`LinkedVariant` lookup in `products.$handle.tsx`), typecheck clean, **not run locally** (Shopify CLI login expired) and **not deployed**. (2) **Holiday top bar** ("Orders placed now are delivered from 12 January", `announcement_bar` metaobject, edited 14 Dec) contradicts "dispatched within up to 5 days / 2–3 working days" on every page, the Shipping policy, the JSON-LD and Merchant Center's 7–9 days. Owner decision. (3) Feed links point at `checkout.craftwoodfurniture.co.uk/products/…`, a `noindex` "Redirecting…" page that only reaches `www` through JavaScript. Next: deploy (1), settle (2), then "I disagree with the issue" in Merchant Center. Do not request a review before (1) and (2) are live.
 > - **"Oops / 499" Google result (2026-12-10)**: retry + 503 fix is pushed to `main`. After the deploy is live, request reindexing of `/collections/solid-oak-mantel-beams`.
 > - **Homepage category links restyle (2026-12-05)**: live and checked on desktop (white background, pill links).
 > - **Cookie preferences footer link (2026-12-05)**: live; it opens the preferences modal. Banner is enabled, `regionVisibility: ["GB"]` (Admin → Settings → Customer privacy); not checked from a UK IP.
