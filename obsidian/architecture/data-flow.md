@@ -1,6 +1,6 @@
 ---
 tags: [architecture]
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 
 # Data Flow
@@ -25,7 +25,7 @@ Consent comes from Shopify's privacy banner (`withPrivacyBanner: true` in `root.
 
 - Session cookie (`AppSession`): country, cart id, customer session.
 - Browser-local hooks: `useFavourites` (favourites list), `useUnitSystem` (metric/imperial); unit also travels in the URL (`unitFromSearchParams`).
-- Variant and filter state live in URL search params (`variants.ts`, `collectionFilters.ts`).
+- Variant and filter state live in URL search params (`variants.ts`, `collectionFilters.ts`). A `?variant=<id>` link is resolved on the server: the product loader matches it against the first 250 variants and, when it is not among them, fetches that variant by id (`LINKED_VARIANT_QUERY` in `routes/products.$handle.tsx`).
 - Edit mode state in `EditToolbarProvider`.
 
 ## Forms

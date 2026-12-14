@@ -10,11 +10,17 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-15 — Architecture docs sync (automated)
+
+- **Changed:** `codebase-map` and `data-flow` synced to `b38e943` (linked-variant lookup in `products.$handle.tsx`); no chat reading, no code edits.
+- **Status:** doc edits are uncommitted. The fix itself is now committed (`b38e943`) on `wip/2026-12-12`; [[status]] still says "not committed".
+- **Next:** none for the docs.
+
 ## 2026-12-15 — Merchant Center Misrepresentation audit
 
 - **Changed:** audited Merchant Center, Shopify data (connector) and the live site. `products.$handle.tsx` now looks up a `?variant=<id>` that is outside the first 250 variants (`LINKED_VARIANT_QUERY`), so feed links open on the feed's price; codegen run.
-- **Status:** typecheck clean; not run locally (Shopify CLI login expired), not committed, not deployed. Holiday top bar vs delivery promise and the `checkout.` feed links are open; see [[status]].
-- **Next:** deploy the fix and check a feed URL on production, settle the delivery wording, then request the review.
+- **Status:** pushed to `main` (`843a50a`), deployed, checked on production (feed £99.00 and £212.32 now match page and JSON-LD). Holiday top bar vs delivery promise and the `checkout.` feed links are open; see [[status]].
+- **Next:** settle the delivery wording, then request the review.
 
 ## 2026-12-10 — Architecture docs sync (automated)
 
