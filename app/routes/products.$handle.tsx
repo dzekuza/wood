@@ -152,11 +152,35 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
     loadPageContentState(context, request, PRODUCT_SLUG),
   ]);
 
+  // A `?variant=<id>` link (every Google Merchant Center item uses one) can
+  // name a variant beyond the 250 fetched above. Look that one up by id, so the
+  // page opens on the linked variant's price instead of the cheapest one.
+  const searchParams = new URL(request.url).searchParams;
+  const variantNodes = variantProduct?.variants.nodes ?? [];
+  const linkedVariantId = searchParams.get('variant')?.split('/').pop();
+  let linkedVariant: (typeof variantNodes)[number] | null = null;
+  if (
+    variantProduct &&
+    linkedVariantId &&
+    /^\d+$/.test(linkedVariantId) &&
+    !variantNodes.some((node) => node.id.split('/').pop() === linkedVariantId)
+  ) {
+    const {node} = await retryOnce(() =>
+      storefront.query(LINKED_VARIANT_QUERY, {
+        variables: {id: `gid://shopify/ProductVariant/${linkedVariantId}`},
+        cache: catalogCache(storefront),
+      }),
+    );
+    if (node?.__typename === 'ProductVariant' && node.product.handle === handle) {
+      linkedVariant = node;
+    }
+  }
+
   const selectedOptions = variantProduct
     ? resolveSelectedOptions({
-        variants: variantProduct.variants.nodes,
+        variants: linkedVariant ? [...variantNodes, linkedVariant] : variantNodes,
         options: variantProduct.options,
-        searchParams: new URL(request.url).searchParams,
+        searchParams,
       })
     : getSelectedProductOptions(request);
 
@@ -179,7 +203,6 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
 
   // Full variant price range for Product AggregateOffer JSON-LD, derived from
   // the variant matrix already fetched above (no extra API call).
-  const variantNodes = variantProduct?.variants.nodes ?? [];
   const availablePrices = variantNodes
     .filter((node) => node.availableForSale)
     .map((node) => Number(node.price.amount))
@@ -1075,6 +1098,32 @@ const LEAD_TIME = 'Dispatch up to 5 days';
 
 /** Every variant's options, price and availability — enough to pick the page's
  *  opening variant before the full product query runs. */
+const LINKED_VARIANT_QUERY = `#graphql
+  query LinkedVariant(
+    $country: CountryCode
+    $id: ID!
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    node(id: $id) {
+      __typename
+      ... on ProductVariant {
+        id
+        availableForSale
+        price {
+          amount
+        }
+        selectedOptions {
+          name
+          value
+        }
+        product {
+          handle
+        }
+      }
+    }
+  }
+` as const;
+
 const PRODUCT_VARIANTS_QUERY = `#graphql
   query ProductVariants(
     $country: CountryCode

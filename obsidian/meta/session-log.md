@@ -1,6 +1,6 @@
 ---
 tags: [meta, session-log]
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 
 # Session log
@@ -9,6 +9,12 @@ Append-only record of **what each working session changed and where it left the
 project**. Newest first. Keep entries short (3–6 lines). Notable user-facing or
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
+
+## 2026-12-15 — Merchant Center Misrepresentation audit
+
+- **Changed:** audited Merchant Center, Shopify data (connector) and the live site. `products.$handle.tsx` now looks up a `?variant=<id>` that is outside the first 250 variants (`LINKED_VARIANT_QUERY`), so feed links open on the feed's price; codegen run.
+- **Status:** typecheck clean; not run locally (Shopify CLI login expired), not committed, not deployed. Holiday top bar vs delivery promise and the `checkout.` feed links are open; see [[status]].
+- **Next:** deploy the fix and check a feed URL on production, settle the delivery wording, then request the review.
 
 ## 2026-12-10 — Architecture docs sync (automated)
 

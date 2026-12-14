@@ -1,7 +1,16 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-10
+updated: 2026-12-15
 ---
+
+## 2026-12-15 — Feed links open on the linked variant's price (not deployed)
+
+Merchant Center items link to `/products/<handle>?variant=<id>`. The product
+page only searched the first 250 variants for that id and otherwise showed the
+cheapest one, so the page, order button and JSON-LD price differed from the feed
+for 1,698 of 2,730 submitted variants. The loader now fetches the linked variant
+by id (`LINKED_VARIANT_QUERY`) when it is not among the 250 and checks it
+belongs to the product. Not yet verified at runtime.
 
 ## 2026-12-10 — Architecture docs incremental sync (`423d979`)
 
