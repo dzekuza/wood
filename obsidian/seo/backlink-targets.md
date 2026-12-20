@@ -1,5 +1,7 @@
 # Backlink targets: craftwoodfurniture.co.uk
 
+> Refreshed 2026-12-21: see [[backlink-targets-2026-12-21]] (new prospects, 6 drafts, credits used).
+
 Date: 2026-11-24. Draft only. Nothing was sent, posted or submitted. No code, tracker or kanban changes.
 
 ## Baseline
