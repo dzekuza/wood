@@ -2,8 +2,8 @@
 
 /** Every review in the export, shop-wide. */
 export const ETSY_SHOP_RATING = {
-  "average": 4.915,
-  "count": 1425
+  "average": 4.912,
+  "count": 1493
 } as const;
 
 /** Rating per product page, from the Etsy listings that sell that product. */

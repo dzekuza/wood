@@ -3,36 +3,36 @@ import type {ProductReview} from '~/components/ReviewsSection';
 
 export const ETSY_HOME_REVIEWS: ProductReview[] = [
   {
-    "author": "Anand",
+    "author": "Bethan",
     "rating": 5,
-    "body": "Item as described, it was delivered without needing a signature so item was left outside my house in the rain. The seller was happy to accept returns in case of any issues but all good in the end. Happy with purchase and would use again.",
-    "created_at": "Oct 2026",
+    "body": "This is exactly how I’d hoped it would be. Absolutely beautiful and makes such a difference to my fireplace. Can’t wait for my room to be finished!",
+    "created_at": "Dec 2026",
     "product": "Solid Oak Mantel Beam",
     "productHandle": "solid-oak-mantel-beam",
     "images": [
-      "/review-images/etsy/5252137340.jpg"
+      "/review-images/etsy/5289904463.jpg"
     ]
   },
   {
-    "author": "Melanie",
+    "author": "Jeanette",
     "rating": 5,
-    "body": "great quality and fantastic finish. Comes with everything you need. Finishes my room perfectly.",
+    "body": "Absolutely thrilled with this, the quality & finish is superb & now it’s fitted it looks great. The seller was very helpful & a pleasure to deal with. The item was packaged so well too, overall would thoroughly recommend",
+    "created_at": "Dec 2026",
+    "product": "Solid Oak Mantel Beam",
+    "productHandle": "solid-oak-mantel-beam",
+    "images": [
+      "/review-images/etsy/5291872877.jpg"
+    ]
+  },
+  {
+    "author": "Rebecca",
+    "rating": 5,
+    "body": "Exactly what we were looking for for our hallway. Beautifully made.  Really lovely solid wood and quality hooks.",
     "created_at": "Sep 2026",
-    "product": "Solid Oak Mantel Beam",
-    "productHandle": "solid-oak-mantel-beam",
-    "images": [
-      "/review-images/etsy/5144474239.jpg"
-    ]
-  },
-  {
-    "author": "Jade",
-    "rating": 5,
-    "body": "Very solid piece, looks great in our kitchen",
-    "created_at": "Aug 2026",
     "product": "Solid Oak Coat Rack with Shelf",
     "productHandle": "coat-rack-with-shelf",
     "images": [
-      "/review-images/etsy/5080399942.jpg"
+      "/review-images/etsy/5195018784.jpg"
     ]
   },
   {
@@ -69,36 +69,36 @@ export const ETSY_HOME_REVIEWS: ProductReview[] = [
     ]
   },
   {
-    "author": "Sam",
+    "author": "Jeanette",
     "rating": 5,
-    "body": "Product is brilliant 👏 finishes off my fire place beautifully",
-    "created_at": "Oct 2026",
+    "body": "Absolutely thrilled with our mantle shelf. Exactly as ordered and quick delivery.",
+    "created_at": "Dec 2026",
     "product": "Solid Oak Mantel Beam",
     "productHandle": "solid-oak-mantel-beam",
     "images": [
-      "/review-images/etsy/5233534143.jpg"
+      "/review-images/etsy/5334609007.jpg"
     ]
   },
   {
-    "author": "Stuart",
+    "author": "Lena",
     "rating": 5,
-    "body": "As an ex-Rhondda boy, I was delighted to see that the company is based in Tonypandy. The item itself was packed very well and delivered quickly.  It is very well made, has a quality finish   and looks ideal  next to our newly fitted staircase. Crackin",
-    "created_at": "Sep 2026",
+    "body": "Excellent quality and just absolutely brilliant. Description spot on",
+    "created_at": "Nov 2026",
     "product": "Solid Oak Coat Rack with Shelf",
     "productHandle": "coat-rack-with-shelf",
     "images": [
-      "/review-images/etsy/5222633150.jpg"
+      "/review-images/etsy/5298942291.jpg"
     ]
   },
   {
-    "author": "Lisa",
+    "author": "Rachel",
     "rating": 5,
-    "body": "This is a beautiful item and I can imagine it lasting for many years. Delivery was really quick and vendor was helpful. Highly recommend and hope to buy more products.",
-    "created_at": "Oct 2026",
+    "body": "Customer service was fantastic making sure we had the right measurements, fireplace is great quality and perfect colour and size! Thank you so much we love it x",
+    "created_at": "Dec 2026",
     "product": "Solid Oak Fireplace Surround",
     "productHandle": "solid-oak-fireplace-surround",
     "images": [
-      "/review-images/etsy/5182714823.jpg"
+      "/review-images/etsy/5309732729.jpg"
     ]
   },
   {
@@ -113,14 +113,14 @@ export const ETSY_HOME_REVIEWS: ProductReview[] = [
     ]
   },
   {
-    "author": "Sharon",
+    "author": "Patrick",
     "rating": 5,
-    "body": "I had been looking for a console table for a while and this ticks every box. It is beautifully made and fits perfectly in my small hallway. It arrived promptly and securely packaged, an excellent service all round. Worth every penny and I would highly recommend.",
-    "created_at": "Sep 2026",
+    "body": "This is a fab addition to our home, there was a delay in delivery but it is that time of the year, Craftwood followed up on the delay & relayed information back to us as soon as it was available from DPD. Overall we are very happy with our new table.",
+    "created_at": "Dec 2026",
     "product": "Oak Console Table",
     "productHandle": "solid-oak-console-table-with-black-hairpin-legs",
     "images": [
-      "/review-images/etsy/5198261225.jpg"
+      "/review-images/etsy/5304744884.jpg"
     ]
   },
   {
@@ -135,36 +135,36 @@ export const ETSY_HOME_REVIEWS: ProductReview[] = [
     ]
   },
   {
-    "author": "Etsy buyer",
+    "author": "Beccy",
     "rating": 5,
-    "body": "Lovely qualify. Came with fixings and pre drilled holes for fixings making it easy to mount.",
-    "created_at": "Sep 2026",
+    "body": "Really pleased with the quality of the product.",
+    "created_at": "Dec 2026",
     "product": "Solid Oak Mantel Beam",
     "productHandle": "solid-oak-mantel-beam",
     "images": [
-      "/review-images/etsy/5218025553.jpg"
+      "/review-images/etsy/5278095678.jpg"
     ]
   },
   {
-    "author": "Rebecca",
+    "author": "Stuart",
     "rating": 5,
-    "body": "Exactly what we were looking for for our hallway. Beautifully made.  Really lovely solid wood and quality hooks.",
+    "body": "As an ex-Rhondda boy, I was delighted to see that the company is based in Tonypandy. The item itself was packed very well and delivered quickly.  It is very well made, has a quality finish   and looks ideal  next to our newly fitted staircase. Crackin",
     "created_at": "Sep 2026",
     "product": "Solid Oak Coat Rack with Shelf",
     "productHandle": "coat-rack-with-shelf",
     "images": [
-      "/review-images/etsy/5195018784.jpg"
+      "/review-images/etsy/5222633150.jpg"
     ]
   },
   {
-    "author": "Jackie",
+    "author": "Keels",
     "rating": 5,
-    "body": "Love this! Just what we wanted. Love the rustic look with the knots and cracks, we ordered the lightly distressed look.”, its a heavy ,quality item. Not finished our tiling yet but so pleased with the overall look of the fireplace.",
-    "created_at": "Sep 2026",
+    "body": "This looks stunning in my living room, standing out as a rustic feature. Very impressed.",
+    "created_at": "Dec 2026",
     "product": "Solid Oak Fireplace Surround",
     "productHandle": "solid-oak-fireplace-surround",
     "images": [
-      "/review-images/etsy/5183985410.jpg"
+      "/review-images/etsy/5310277468.jpg"
     ]
   },
   {
@@ -179,14 +179,14 @@ export const ETSY_HOME_REVIEWS: ProductReview[] = [
     ]
   },
   {
-    "author": "Kelly",
+    "author": "karen",
     "rating": 5,
-    "body": "Absolutely stunning and perfect colour its beautiful.\nThank you",
-    "created_at": "Sep 2026",
+    "body": "I am so pleased with my wooden mantle, just what I wanted. Very well made and couldn’t be more happier. Thank you",
+    "created_at": "Nov 2026",
     "product": "Oak Mantel Beam with Corbels",
     "productHandle": "solid-oak-mantel-beam-with-corbels",
     "images": [
-      "/review-images/etsy/5216368841.jpg"
+      "/review-images/etsy/5268816078.jpg"
     ]
   }
 ];

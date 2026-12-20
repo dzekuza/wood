@@ -10,6 +10,12 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-21 — Etsy review count 1,493
+
+- **Changed:** `app/data/etsy-ratings.ts` (shop count 1,493, average 4.912), `etsy-product-reviews.server.ts`, `etsy-home-reviews.ts`, 15 photos in `public/review-images/etsy/`. Branch `fix/etsy-reviews-1493`, not merged or deployed.
+- **Checked:** `npm run typecheck` clean. Not checked in the browser.
+- **Open:** per-product ratings still reflect 1,425 reviews; needs a full Etsy export through `scripts/build-etsy-reviews.py`. Outreach drafts in `obsidian/seo/backlink-targets-2026-12-21.md` still quote 1,425 / 4.92 and mention Tonypandy.
+
 ## 2026-12-21 — AI visibility audit
 
 - **Checked:** OpenSEO AI visibility run of 2026-12-16 (UK, 8 prompts, 5 engines), cited sources, 7-day trend, two ChatGPT samples, robots.txt and crawler access. Brand named in 7 of 35 neutral answers (tracker said 9 of 40 because one prompt named the brand); ChatGPT and Claude 0 of 8. No crawler barrier.

@@ -3,6 +3,10 @@ tags: [meta, changelog]
 updated: 2026-12-15
 ---
 
+## 2026-12-21 — Etsy review figures 1,425 → 1,493
+
+Merged the 68 reviews missing from the export (30 Oct to 20 Dec, supplied as CSV and JSON) into the generated review data. Shop-wide count and average now 1,493 / 4.912 (shown as 4.91 on the About page). The new 5-star reviews of 40 to 320 characters were added to each product's featured set (12 per product, photo reviews first, newest first) and the homepage mix, with 15 review photos resized into `public/review-images/etsy/`. Per-product ratings (`ETSY_RATINGS_BY_HANDLE`) were NOT changed: they are stored rounded, so they cannot be recomputed without the full export. Done with a one-off merge, not `scripts/build-etsy-reviews.py`; the next full export through that script replaces all of it.
+
 ## 2026-12-15 — Architecture docs incremental sync (`b38e943`)
 
 `codebase-map.md` synced `423d979` → `b38e943`: linked-variant lookup (`LINKED_VARIANT_QUERY`) in `codebase-map` and `data-flow`; route line numbers refreshed. No chat reading.
