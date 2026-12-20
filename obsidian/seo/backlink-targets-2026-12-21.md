@@ -63,7 +63,7 @@ Search 2026-12-21 (OpenSEO search_web, brand variants, own domains and marketpla
 
 ## Outreach drafts (not sent)
 
-Facts used: solid European oak, made to order in our Tonypandy workshop, beams 3ft to 6.5ft, pre-drilled mounting holes and concealed fixings for solid walls, six oil colours, free UK delivery, Etsy 1,425 reviews at 4.92 (SEO-CONTEXT, confirmed 2026-11-25). Do not quote lead times without checking: the site banner currently says orders placed now are delivered from 12 January.
+Facts used: solid European oak, made to order in our UK workshop, beams 3ft to 6.5ft, pre-drilled mounting holes and concealed fixings for solid walls, six oil colours, free UK delivery, Etsy 1,493 reviews at 4.9 (SEO-CONTEXT, confirmed 2026-11-25). Do not quote lead times without checking: the site banner currently says orders placed now are delivered from 12 January.
 
 ### 1. The Exeter Daily
 
@@ -71,7 +71,7 @@ Subject: A solid oak option for your mantel beams buyer's guide
 
 Hello,
 
-I read "Where to Buy Mantel Beams in the UK" and agree with its checklist: solid timber, a choice of lengths, concealed fixings. We are Craft Wood Furniture, a small workshop in Tonypandy, South Wales. We make solid European oak mantel beams to order, from 3ft to 6.5ft, with pre-drilled mounting holes, concealed fixings and six oil colours, and delivery in the UK is free.
+I read "Where to Buy Mantel Beams in the UK" and agree with its checklist: solid timber, a choice of lengths, concealed fixings. We are Craft Wood Furniture, a small UK workshop. We make solid European oak mantel beams to order, from 3ft to 6.5ft, with pre-drilled mounting holes, concealed fixings and six oil colours, and delivery in the UK is free.
 
 If you update the guide, we would be glad to be considered. I can send photos of installed beams and our sizing notes: https://www.craftwoodfurniture.co.uk/blogs/news/oak-mantel-beam-sizes
 
@@ -86,7 +86,7 @@ Subject: A plain-English clearance guide for your mantel beam customers
 
 Hello [Name],
 
-Your beams page rightly tells customers to use a HETAS installer. We make solid oak mantel beams in Tonypandy and wrote a short guide that says the same thing: the stove manual comes first, then Approved Document J, then your installer's sign-off. We give no generic clearance figure, because timber is combustible and every stove differs.
+Your beams page rightly tells customers to use a HETAS installer. We make solid oak mantel beams in the UK and wrote a short guide that says the same thing: the stove manual comes first, then Approved Document J, then your installer's sign-off. We give no generic clearance figure, because timber is combustible and every stove differs.
 
 You are welcome to link it for customers choosing a beam: https://www.craftwoodfurniture.co.uk/blogs/news/oak-mantel-beam-clearance-above-log-burner
 
@@ -101,7 +101,7 @@ Subject: Small UK solid oak maker for your 2026 brands list
 
 Hello,
 
-Your "best solid wood furniture brands in the UK (2026)" guide is a useful list. We are Craft Wood Furniture, a workshop in Tonypandy, South Wales, making solid oak mantel beams, shelves and coat racks to order since 2017. Our Etsy shop has 1,425 reviews at an average of 4.92 [Rysard: confirm before sending].
+Your "best solid wood furniture brands in the UK (2026)" guide is a useful list. We are Craft Wood Furniture, a UK workshop, making solid oak mantel beams, shelves and coat racks to order since 2017. Our Etsy shop has 1,493 reviews at an average of 4.9 [Rysard: confirm before sending].
 
 Would you consider adding us at the next update? I can supply photos and details on how each piece is made.
 
@@ -127,7 +127,7 @@ Subject: Solid oak coat racks and floating shelves, made in South Wales
 
 Hello [Editor],
 
-We make solid oak coat racks and floating shelves by hand at Craft Wood Furniture in Tonypandy, in six oil colours, with free UK delivery. Shelves are 4cm thick, in depths of 15, 20, 25 and 30cm and lengths from 30 to 150cm. I can send product photos and sample finishes for a future round-up.
+We make solid oak coat racks and floating shelves by hand at Craft Wood Furniture in the UK, in six oil colours, with free UK delivery. Shelves are 4cm thick, in depths of 15, 20, 25 and 30cm and lengths from 30 to 150cm. I can send product photos and sample finishes for a future round-up.
 
 Range: https://www.craftwoodfurniture.co.uk/collections/solid-oak-coat-racks
 
@@ -135,6 +135,8 @@ Kind regards,
 [Name]
 
 ### 6. Welsh and Rhondda local press or business group
+> Draft 6 is dropped: the owner is mostly an online reseller (2026-12-21), so no Tonypandy or local-press angle. Do not send.
+
 
 Subject: Tonypandy oak furniture workshop, 2017 to now
 
@@ -150,7 +152,7 @@ Kind regards,
 ## Blocked on you
 
 - Names and email addresses for every editor and retailer above are not researched; fill `[Name]` and `[Editor]` before use.
-- Confirm the Etsy figures (1,425 reviews, 4.92) are still current, and what lead time to quote (the banner says delivery from 12 January for orders now).
+- Confirm the Etsy figures (now 1,493 reviews, 4.9, confirmed 2026-12-21) are still current, and what lead time to quote (the banner says delivery from 12 January for orders now).
 - Original photography of installed beams, finishes and the workshop is still needed for prospects 3 to 7 and the finish chart.
 - Trustpilot UK and Google Business Profile are still unclaimed per SEO-CONTEXT; no profile checked in this run.
 - Ahrefs was not used (earlier run: "Insufficient plan"); domain ranks above are DataForSEO ranks, not Ahrefs DR.
