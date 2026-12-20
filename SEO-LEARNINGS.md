@@ -14,3 +14,5 @@
 - 2026-12-04: GA4 purchase item ids (shopify_ZZ_...) differ from view/cart ids (gid://shopify/Product/...), so item funnels do not join.
 - 2026-12-04: hydrogen preview renders in the host time zone; run it with TZ=UTC to reproduce production date hydration errors.
 - 2026-12-04: the chrome-devtools browser is shared between parallel agents and its traces record other tabs; measure with per-page PerformanceObserver instead.
+- 2026-12-05: blog article edits work through the signed-in Shopify Admin (Content > Blog posts > HTML view); Shopify CLI store auth returns 401 and the connected Shopify MCP is a different store.
+- 2026-12-05: article pages use a 60s cache with stale-while-revalidate; after an edit, request the URL twice before judging the live text.

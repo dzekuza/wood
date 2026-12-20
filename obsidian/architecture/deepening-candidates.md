@@ -1,6 +1,6 @@
 ---
 tags: [architecture, deepening-candidates]
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # Deepening candidates
@@ -76,16 +76,32 @@ Friction found at `0ecfd74`, using the improve-codebase-architecture method (hot
 - **Files:** `app/lib/internalLinks.ts`, `app/lib/collectionContent.ts`, `routes/products.$handle.tsx`, `routes/blogs.$blogHandle.$articleHandle.tsx`, `routes/articles.$handle.tsx`
 - **Problem:** The interface a caller must know includes unchecked invariants: article handles typed by hand must match what is published in Shopify Admin, and the product page finds a category's guides by stripping `/collections/` from a link path to index `COLLECTION_CONTENT`. A miss returns an empty list without an error. The blog handle `news` is also written into link paths and the legacy redirect. Publishing one guide means editing several lists, so locality is poor.
 - **Deletion test:** Deleting `internalLinks.ts` would scatter paths across its callers (concentrates, earns its keep); the friction is in what its interface leaves unchecked.
-- **Evidence:** commit `eaaca16` (4 new guide links wired into several lists in both files); `products.$handle.tsx:804`; `7e8089d`.
+- **Evidence:** commit `eaaca16` (4 new guide links wired into several lists in both files); `products.$handle.tsx:809`; `7e8089d`.
 - **Strength:** Worth exploring
 
 ## 10. One global stylesheet carries all brand styling
 
-- **Files:** `app/styles/app.css` (8931 lines at `c546436`, 5055 at `b6a190f`)
+- **Files:** `app/styles/app.css` (8967 lines at `fd042e7`, 8931 at `c546436`, 5055 at `b6a190f`)
 - **Problem:** Every UI module depends on class names in one file, and the interface (which classes exist, cascade order) is nearly the whole implementation: shallow, with poor locality. A feature of about 25 lines (`.site-top-bar`) arrived in a commit that also reformatted much of the file, so the real change is hard to review.
 - **Deletion test:** Not a pass-through: deleting it removes the styling itself. The friction is locality, not whether it earns its keep.
-- **Evidence:** 36 commits in 90 days, the most of any source file; commit `c546436` (quote, wrapping and number-format changes next to the new rules).
+- **Evidence:** 37 commits in 90 days, the most of any source file; commit `c546436` (quote, wrapping and number-format changes next to the new rules); commit `a4e394d` (footer button styling and homepage category links restyle both land in this file).
 - **Strength:** Worth exploring
+
+## 11. Each analytics destination repeats the consent and event wiring
+
+- **Files:** `app/components/GoogleAnalytics.tsx`, `app/components/MetaPixel.tsx`, `app/entry.server.tsx`, `app/root.tsx`, `env.d.ts`, `.env.example`
+- **Problem:** Both modules carry their own subscribe-once guard, consent listener, page-view de-duplication and event mapping, each with a different consent predicate and product id format (GA4 sends the full product id, Meta the numeric one; GA4 `view_item` hardcodes `GBP`, Meta reads the shop currency). A new destination or a consent fix has poor locality: it also needs CSP hosts, a root loader field and an env declaration in separate files.
+- **Deletion test:** Not pass-throughs: deleting either removes real event behaviour. `whenIdleAfterLoad` also earns its keep, since deleting it would copy the deferral into both.
+- **Evidence:** commit `0b03c91` (6 code and config files plus `.env.example` for one destination); follow-up `0e86d7b` (CSP `frame-src` was missing for the same destination).
+- **Strength:** Speculative
+
+## 12. Failed-query protection is something each loader has to remember
+
+- **Files:** `app/lib/retry.ts`, `routes/products.$handle.tsx`, `routes/collections.$handle.tsx`, other loaders that call `context.storefront.query`
+- **Problem:** The rule "one failed Storefront read must not turn the page into the error screen" is applied query by query. A caller must know to wrap with `retryOnce`, that it is for reads only, and nothing checks either, so locality is poor: `collections.all`, `_index` and the other loaders run unwrapped.
+- **Deletion test:** `retryOnce` is a few lines; deleting it would copy a try/retry into four call sites, so it earns a little, but its depth is low. The friction is in who has to call it.
+- **Evidence:** commit `423d979` (2026-12-10, a Google result showing "499 Client Closed Request", see [[changelog]]); `rg retryOnce app` finds only the two routes.
+- **Strength:** Speculative
 
 ## Glossary proposals (no `GLOSSARY.md` exists; not created)
 

@@ -3,6 +3,10 @@ tags: [meta, changelog]
 updated: 2026-12-15
 ---
 
+## 2026-12-15 — Architecture docs incremental sync (`b38e943`)
+
+`codebase-map.md` synced `423d979` → `b38e943`: linked-variant lookup (`LINKED_VARIANT_QUERY`) in `codebase-map` and `data-flow`; route line numbers refreshed. No chat reading.
+
 ## 2026-12-15 — Feed links open on the linked variant's price
 
 Merchant Center items link to `/products/<handle>?variant=<id>`. The product
@@ -11,6 +15,10 @@ cheapest one, so the page, order button and JSON-LD price differed from the feed
 for 1,698 of 2,730 submitted variants. The loader now fetches the linked variant
 by id (`LINKED_VARIANT_QUERY`) when it is not among the 250 and checks it
 belongs to the product. Live in `843a50a`; checked on production.
+
+## 2026-12-10 — Architecture docs incremental sync (`423d979`)
+
+`codebase-map.md` synced `fd042e7` → `423d979`: `retryOnce` and the 503 response in `codebase-map` and `data-flow`; new deepening candidate 12. No chat reading.
 
 ## 2026-12-10 — Error page no longer served to crawlers as 500
 
