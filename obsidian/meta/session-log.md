@@ -13,7 +13,7 @@ snapshot lives in [[status]].
 ## 2026-12-23 — Architecture docs incremental sync
 
 - **Changed:** `architecture/codebase-map.md` `synced_commit` `52db497` → `c9bce6b`; IndexNow row in `architecture/integrations.md`; stale deploy note in [[status]] corrected.
-- **Status:** the key route is on `origin/main` (`c9bce6b`), but the live key URL returned 404 at 01:14.
+- **Status:** the key route is on `origin/main` (`c9bce6b`), and live (returned 404 at 01:14, while the deploy was propagating; 200 afterwards).
 - **Skipped:** WhatsApp and CRM chats (automated run).
 
 ## 2026-12-23 — IndexNow key file
