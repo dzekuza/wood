@@ -1,6 +1,6 @@
 ---
 tags: [meta, session-log]
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Session log
@@ -10,11 +10,17 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-23 — Architecture docs incremental sync
+
+- **Changed:** `architecture/codebase-map.md` `synced_commit` `52db497` → `c9bce6b`; IndexNow row in `architecture/integrations.md`; stale deploy note in [[status]] corrected.
+- **Status:** the key route is on `origin/main` (`c9bce6b`), but the live key URL returned 404 at 01:14.
+- **Skipped:** WhatsApp and CRM chats (automated run).
+
 ## 2026-12-23 — IndexNow key file
 
 - **Changed:** new resource route serving the IndexNow key at the site root (a route, like `robots.txt`).
-- **Status:** type check, build and direct loader call pass; local dev request not run (Shopify CLI asked for login). Not committed or deployed.
-- **Next:** ship to `main`, verify the live URL, submit changed pages.
+- **Status:** type check, build and direct loader call pass; local dev request not run (Shopify CLI asked for login). Deployed to `main` (`c9bce6b`); live URL returns 200 with the key.
+- **Next:** submit changed pages to IndexNow.
 
 ## 2026-12-21 — Architecture docs incremental sync
 

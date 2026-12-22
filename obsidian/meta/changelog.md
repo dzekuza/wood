@@ -1,11 +1,15 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-15
+updated: 2026-12-23
 ---
+
+## 2026-12-23 — Architecture docs incremental sync (`c9bce6b`)
+
+`codebase-map.md` synced `52db497` → `c9bce6b`: IndexNow key route; new IndexNow row in `integrations.md`. No chat reading.
 
 ## 2026-12-23 — IndexNow key file
 
-Added `/d71031b34fac4f1996bff84b43cde710.txt` (`app/routes/[d71031b34fac4f1996bff84b43cde710.txt].tsx`) so IndexNow can verify ownership of the site. Not yet deployed.
+Added `/d71031b34fac4f1996bff84b43cde710.txt` (`app/routes/[d71031b34fac4f1996bff84b43cde710.txt].tsx`) so IndexNow can verify ownership of the site. Live in `c9bce6b`.
 
 ## 2026-12-21 — Architecture docs incremental sync (`52db497`)
 
