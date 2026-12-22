@@ -3,6 +3,14 @@ tags: [meta, changelog]
 updated: 2026-12-15
 ---
 
+## 2026-12-23 — IndexNow key file
+
+Added `/d71031b34fac4f1996bff84b43cde710.txt` (`app/routes/[d71031b34fac4f1996bff84b43cde710.txt].tsx`) so IndexNow can verify ownership of the site. Not yet deployed.
+
+## 2026-12-21 — Architecture docs incremental sync (`52db497`)
+
+`codebase-map.md` synced `b38e943` → `52db497`: only data values changed (`ETSY_SHOP_RATING` 1,493 / 4.912, regenerated featured review sets in `app/data/etsy-*.ts`); no new exports, modules or routes. No chat reading.
+
 ## 2026-12-21 — Etsy review figures 1,425 → 1,493
 
 Merged the 68 reviews missing from the export (30 Oct to 20 Dec, supplied as CSV and JSON) into the generated review data. Shop-wide count and average now 1,493 / 4.912 (shown as 4.91 on the About page). The new 5-star reviews of 40 to 320 characters were added to each product's featured set (12 per product, photo reviews first, newest first) and the homepage mix, with 15 review photos resized into `public/review-images/etsy/`. Per-product ratings (`ETSY_RATINGS_BY_HANDLE`) were NOT changed: they are stored rounded, so they cannot be recomputed without the full export. Done with a one-off merge, not `scripts/build-etsy-reviews.py`; the next full export through that script replaces all of it.

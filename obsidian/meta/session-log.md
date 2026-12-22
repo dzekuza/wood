@@ -10,6 +10,17 @@ project**. Newest first. Keep entries short (3–6 lines). Notable user-facing o
 architectural changes also go in [[changelog]] / [[decisions-log]]; the live
 snapshot lives in [[status]].
 
+## 2026-12-23 — IndexNow key file
+
+- **Changed:** new resource route serving the IndexNow key at the site root (a route, like `robots.txt`).
+- **Status:** type check, build and direct loader call pass; local dev request not run (Shopify CLI asked for login). Not committed or deployed.
+- **Next:** ship to `main`, verify the live URL, submit changed pages.
+
+## 2026-12-21 — Architecture docs incremental sync
+
+- **Changed:** `architecture/codebase-map.md` `synced_commit` `b38e943` → `52db497`. Only Etsy review data values changed in code; no structural change.
+- **Skipped:** WhatsApp and CRM chats (automated run).
+
 ## 2026-12-21 — Etsy review count 1,493
 
 - **Changed:** `app/data/etsy-ratings.ts` (shop count 1,493, average 4.912), `etsy-product-reviews.server.ts`, `etsy-home-reviews.ts`, 15 photos in `public/review-images/etsy/`. Branch `fix/etsy-reviews-1493`, not merged or deployed.
