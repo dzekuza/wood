@@ -61,6 +61,7 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
     guide: [
       'A solid oak mantel beam is a single length of European oak fixed above a fireplace or stove. Ours come in beam sizes from 3" x 4" to 10" x 6" and lengths from 3ft to 6.5ft, made to order and delivered free across the UK.',
       'An oak mantel beam, also called an oak mantel or mantelpiece, gives a fireplace a solid, natural focal point. Each oak beam for the fireplace is cut, joined and finished in our own workshop from solid European oak, so the grain you see is the grain all the way through. Choose a Sanded surface for a clean look, or Lightly or Heavily Worked for a more rustic oak mantel piece.',
+      'Looking for an oak mantel shelf or a floating mantel shelf? A solid oak mantel beam does the same job: it sits above the fireplace as a shelf for photos, candles and a clock, fixed with pre-drilled mounting holes and concealed fixings for solid walls.',
       'Pick the length to suit the chimney breast and the depth to suit what you want to display. If your fireplace has a stove or open fire, check the stove maker’s guidance on the clearance needed above the appliance before you fix a beam in place.',
       'Oak is a natural material, so grain, knots and small cracks vary from beam to beam. That variation is part of the look of a handmade piece.',
     ],
@@ -266,7 +267,7 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
     guide: [
       'Our solid oak console tables have a 4cm thick oak top on black steel hairpin legs, in depths from 15 to 30cm and lengths from 60 to 150cm. Each is made to order and delivered free across the UK.',
       'A solid oak console table, or narrow hallway table, suits a hallway, landing or the wall behind a sofa. Ours are made to order from solid European oak in our own workshop, so it is a solid wood console table rather than veneered board.',
-      'Measure the wall space and how far the table can project before it blocks a doorway or walkway. A narrower depth often suits a hallway best.',
+      'Measure the wall space and how far the table can project before it blocks a doorway or walkway. A narrower depth often suits a hallway best. If you are looking for an oak hallway table, the 15cm and 20cm depths leave the most room to walk past.',
       'Pick from six oil colours. Oak varies naturally in grain and knots, so each table has its own character.',
     ],
     specs: [
@@ -294,7 +295,7 @@ export const COLLECTION_CONTENT: Record<string, CollectionContent> = {
       {
         question: 'What size console table should I choose for a hallway?',
         answer:
-          'Measure the wall length and leave space to walk past comfortably. If your hallway is narrow, ask us about a custom depth.',
+          'Measure the wall length and leave space to walk past comfortably. For an oak hallway table, the 15cm and 20cm depths suit a narrow hall best, and the legs are available from 71cm to 102cm high. If your hallway is narrower still, ask us about a custom depth.',
       },
       ...SHARED_FAQS,
     ],
