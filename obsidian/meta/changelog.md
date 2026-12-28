@@ -1,7 +1,11 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-23
+updated: 2026-12-28
 ---
+
+## 2026-12-28 — Collection copy: mantel shelf and hallway table wording
+
+`app/lib/collectionContent.ts`: one sentence on the mantel beams collection (oak mantel shelf wording) and hallway-table wording in the console tables guide and FAQ. Uses approved facts only.
 
 ## 2026-12-23 — Architecture docs incremental sync (`c9bce6b`)
 
